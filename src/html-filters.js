@@ -1,4 +1,4 @@
-import { normalizeRegexRules, compileRuleRegex } from './preset-regex.js?v=1.4.18';
+import { normalizeRegexRules, compileRuleRegex } from './preset-regex.js?v=1.4.19';
 
 export const htmlFilterRules = rules => normalizeRegexRules(rules).filter(rule => !rule.disabled && !rule.replaceString.trim());
 const overlap = (a,b) => a.start < b.end && a.end > b.start;

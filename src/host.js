@@ -1,9 +1,9 @@
-import { ServerLibrary } from './sync-remote.js?v=1.4.18';
-import { clone, id } from './model.js?v=1.4.18';
-import { mountExtensionPanel } from './extension-panel.js?v=1.4.18';
-import { mountWandEntry } from './wand-entry.js?v=1.4.18';
-import { normalizeRegexRules, stripDefaultFilters } from './preset-regex.js?v=1.4.18';
-import { normalizeMemoryInjectConfig } from './prompt.js?v=1.4.18';
+import { ServerLibrary } from './sync-remote.js?v=1.4.19';
+import { clone, id } from './model.js?v=1.4.19';
+import { mountExtensionPanel } from './extension-panel.js?v=1.4.19';
+import { mountWandEntry } from './wand-entry.js?v=1.4.19';
+import { normalizeRegexRules, stripDefaultFilters } from './preset-regex.js?v=1.4.19';
+import { normalizeMemoryInjectConfig } from './prompt.js?v=1.4.19';
 import {
   readBaiBaiMemory,
   inspectBaiBaiStatus,
@@ -12,7 +12,7 @@ import {
   inspectPluginMemoryStatus,
   hasInjectedPluginMemory,
   normalizeMemorySource,
-} from './baibai-memory.js?v=1.4.18';
+} from './baibai-memory.js?v=1.4.19';
 import {
   executeWithAutoRetry,
   createMainChatAutoRetryBridge,
@@ -20,7 +20,7 @@ import {
   clearAutoRetryLogs,
   getAutoRetryRuntimeState,
   forceStopAutoRetry,
-} from './auto-retry.js?v=1.4.18';
+} from './auto-retry.js?v=1.4.19';
 
 export function normalizeEndpoint(value) {
   let url;
@@ -312,6 +312,33 @@ export class TavernHost {
     if (!data?.entries) throw new Error(`世界书「${name}」读取失败。`);
     return { name, entries: Object.entries(data.entries).map(([key,e]) => ({ id: key, name: e.comment || `条目 ${e.uid ?? key}`, content: e.content || '', enabled: !e.disable })) };
   }
+  readContextSnapshot(settings = {}) {
+    if (!settings.readContext) return { context: [], totalChat: 0, nonSystem: 0, nonEmpty: 0 };
+    const latest = this.getContext();
+    const rawChat = Array.isArray(latest?.chat) ? latest.chat : [];
+    const limit = Math.max(1, Math.floor(Number(settings.contextCount) || 10));
+    const usable = rawChat
+      .filter(m => m && !m.is_system)
+      .map(m => {
+        const swipeText = Array.isArray(m.swipes) && m.swipes.length
+          ? m.swipes[Number.isInteger(m.swipe_id) ? m.swipe_id : 0]
+          : '';
+        const text = typeof m.mes === 'string' && m.mes.trim()
+          ? m.mes
+          : (typeof swipeText === 'string' ? swipeText : '');
+        return {
+          role: m.is_user ? 'user' : 'assistant',
+          content: text,
+        };
+      })
+      .filter(m => m.content.trim().length > 0);
+    return {
+      context: usable.slice(-limit),
+      totalChat: rawChat.length,
+      nonSystem: rawChat.filter(m => m && !m.is_system).length,
+      nonEmpty: usable.length,
+    };
+  }
   async snapshot(settings) {
     const c = this.getContext();
     const characterIndex = c.characterId == null ? NaN : Number(c.characterId);
@@ -347,8 +374,8 @@ export class TavernHost {
     const preset = presetName ? manager?.getCompletionPresetByName(presetName) : null;
     if (presetName && !preset) throw new Error('无法读取所选 Chat Completion 预设。请刷新资料或选择不采用预设。');
     // Allow reading context and generating side stories even when SillyTavern main chat is actively generating.
-    const context = settings.readContext ? (latest.chat || []).filter(m => !m.is_system && typeof m.mes === 'string').slice(-(Math.max(1, Math.floor(Number(settings.contextCount) || 10))))
-      .map(m => ({ role: m.is_user ? 'user' : 'assistant', content: m.mes })) : [];
+    const ctxRead = this.readContextSnapshot(settings);
+    const context = ctxRead.context;
     return { character, characterKey:avatar, characterRegex:normalizeRegexRules(d.extensions?.regex_scripts), characterIndex, persona, books, presetName: presetName || '', preset: applyPresetOverrides(preset, settings.presetOverrides?.[presetName], characterIndex), context, capturedAt: Date.now() };
   }
   isMainBusy() {

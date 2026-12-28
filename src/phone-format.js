@@ -1,4 +1,4 @@
-import { localStickerUrl } from './sticker-files.js?v=1.4.18';
+import { localStickerUrl } from './sticker-files.js?v=1.4.19';
 // Message data stays separate from HTML. No model/user input is evaluated as code.
 export const PHONE_TYPES = ['text', 'voice', 'transfer', 'image', 'sticker', 'location', 'share', 'call', 'video', 'retract'];
 const labels = { text: '文字', voice: '语音', transfer: '转账', image: '图片', sticker: '表情', location: '定位', share: '分享', call: '语音通话', video: '视频通话', retract: '撤回' };

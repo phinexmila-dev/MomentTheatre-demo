@@ -1,9 +1,9 @@
-import { el, button, estimateTokens } from './ui-dom.js?v=1.4.18';
-import { clone } from './model.js?v=1.4.18';
-import { syncCharacterBooks } from './character-sources.js?v=1.4.18';
-import { selectedRegexRules } from './preset-regex.js?v=1.4.18';
-import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.18';
-import { normalizeMemorySource } from './baibai-memory.js?v=1.4.18';
+import { el, button, estimateTokens } from './ui-dom.js?v=1.4.19';
+import { clone } from './model.js?v=1.4.19';
+import { syncCharacterBooks } from './character-sources.js?v=1.4.19';
+import { selectedRegexRules } from './preset-regex.js?v=1.4.19';
+import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.19';
+import { normalizeMemorySource } from './baibai-memory.js?v=1.4.19';
 
 export function openPromptViewerModal({
   initialScope = 'auto',
@@ -71,6 +71,7 @@ export function openPromptViewerModal({
     let snap = null;
     let snapshotOrigin = 'live';
     let liveSnap = null;
+    let liveSnapError = '';
     try {
       if (host.characterSources) {
         const detail = await host.characterSources();
@@ -80,8 +81,12 @@ export function openPromptViewerModal({
       }
       liveSnap = await host.snapshot(s);
     } catch (err) {
+      liveSnapError = err?.message || String(err);
       if (!activeStory?.snapshot) throw err;
     }
+    const directCtx = (!liveSnap && s.readContext && typeof host.readContextSnapshot === 'function')
+      ? host.readContextSnapshot(s)
+      : null;
     if (isContinuation && activeStory?.snapshot) {
       snap = clone(activeStory.snapshot);
       snapshotOrigin = 'story';
@@ -90,13 +95,17 @@ export function openPromptViewerModal({
       if (liveSnap) {
         snap.context = s.readContext ? (liveSnap.context || []) : [];
         if (s.readContext) snapshotOrigin = 'story+live-context';
+      } else if (directCtx) {
+        snap.context = directCtx.context || [];
+        snapshotOrigin = 'story+live-context';
       }
     } else if (liveSnap) {
       snap = liveSnap;
       snapshotOrigin = 'live';
     } else if (activeStory?.snapshot) {
       snap = clone(activeStory.snapshot);
-      snapshotOrigin = 'story';
+      if (directCtx) snap.context = directCtx.context || [];
+      snapshotOrigin = directCtx ? 'story+live-context' : 'story';
     }
     const mode = isContinuation ? (activeStory.continuationMode || activeStory.mode) : state.draft.mode;
     const promptText = isContinuation
@@ -171,6 +180,14 @@ export function openPromptViewerModal({
       in_chat: `对话内 @D=${memoryInject.depth}`,
     };
     const memIdx = msgs.findIndex(x => typeof x?.content === 'string' && (x.content.includes('【千千结当前记忆】') || x.content.includes('【柏宝书当前记忆】')));
+    const warnings = Array.isArray(msgs.warnings) ? [...msgs.warnings] : [];
+    if (liveSnapError) {
+      warnings.unshift(`读取实时酒馆快照失败（已回退${directCtx ? '故事设定 + 实时聊天记录' : '旧快照'}）：${liveSnapError}`);
+    }
+    if (s.readContext && (snap?.context?.length || 0) === 0 && typeof host.readContextSnapshot === 'function') {
+      const diag = host.readContextSnapshot(s);
+      warnings.unshift(`上下文诊断：酒馆当前 chat 共 ${diag.totalChat} 条（非系统 ${diag.nonSystem} 条，含非空正文 ${diag.nonEmpty} 条），实际读取 0 条。`);
+    }
     return {
       stage: isContinuation ? `实时预览 · 续写第 ${chapters.length + 1} 节` : '实时预览 · 新建首节',
       time: Date.now(),
@@ -183,7 +200,7 @@ export function openPromptViewerModal({
       generationType: previewGenType,
       memoryPlacement: memIdx >= 0 ? `#${memIdx + 1}/${msgs.length} (${msgs[memIdx].role} · ${labelMap[memoryInject.position] || memoryInject.position})` : (bbMem ? '未插入' : '无记忆'),
       rawMessages: msgs,
-      warnings: Array.isArray(msgs.warnings) ? [...msgs.warnings] : [],
+      warnings,
       payload: rawPayload,
     };
   };

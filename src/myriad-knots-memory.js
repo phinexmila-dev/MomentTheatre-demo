@@ -5,7 +5,7 @@
 //   - Latest `maxSummaryFloors` (e.g. 100) floors are sent verbatim in the direct recent window.
 //   - Earlier floors OUTSIDE the window (e.g. the previous 500 floors) are indexed with BM25
 //     and recalled when relevant to the prompt / continuation request (plus official readContext()).
-import { splitRecentAndOlder, bm25RecallOlder } from './memory-recall.js?v=1.4.18';
+import { splitRecentAndOlder, bm25RecallOlder } from './memory-recall.js?v=1.4.19';
 
 const MAX_SUMMARY_FLOORS = 25;
 const MAX_OLDER_RECALL_FLOORS = 18;

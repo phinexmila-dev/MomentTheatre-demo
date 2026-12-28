@@ -4,8 +4,8 @@ import {
   readMyriadKnotsMemory,
   readMyriadKnotsStructured,
   inspectMyriadKnotsStatus,
-} from './myriad-knots-memory.js?v=1.4.18';
-import { splitRecentAndOlder, bm25RecallOlder } from './memory-recall.js?v=1.4.18';
+} from './myriad-knots-memory.js?v=1.4.19';
+import { splitRecentAndOlder, bm25RecallOlder } from './memory-recall.js?v=1.4.19';
 
 export const MEMORY_SOURCE_MODES = Object.freeze(['auto', 'myriad_knots', 'baibai', 'both', 'off']);
 

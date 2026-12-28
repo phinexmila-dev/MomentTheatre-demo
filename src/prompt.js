@@ -1,9 +1,9 @@
-import { phonePrompt, parsePhoneReport, serializePhone } from './phone-format.js?v=1.4.18';
-import { HTML_PROMPT, HTML_CONTINUE_PROMPT, summarizeHtmlForContext } from './html-work.js?v=1.4.18';
-import { expandPrompt, macroContext } from './prompt-macros.js?v=1.4.18';
-import { shouldTrigger, promptRole, injectHistory } from './prompt-injection.js?v=1.4.18';
-import { stripDefaultFilters, applyPromptRegex } from './preset-regex.js?v=1.4.18';
-import { hasInjectedPluginMemory } from './baibai-memory.js?v=1.4.18';
+import { phonePrompt, parsePhoneReport, serializePhone } from './phone-format.js?v=1.4.19';
+import { HTML_PROMPT, HTML_CONTINUE_PROMPT, summarizeHtmlForContext } from './html-work.js?v=1.4.19';
+import { expandPrompt, macroContext } from './prompt-macros.js?v=1.4.19';
+import { shouldTrigger, promptRole, injectHistory } from './prompt-injection.js?v=1.4.19';
+import { stripDefaultFilters, applyPromptRegex } from './preset-regex.js?v=1.4.19';
+import { hasInjectedPluginMemory } from './baibai-memory.js?v=1.4.19';
 
 const string = value => typeof value === 'string' ? value : '';
 

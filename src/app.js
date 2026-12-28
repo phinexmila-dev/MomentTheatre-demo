@@ -1,44 +1,44 @@
-import { readStickerFiles, localStickerUrl } from './sticker-files.js?v=1.4.18';
-import { phoneAppearance, avatarUrl, avatarFile, checkAvatarImage } from './phone-appearance.js?v=1.4.18';
-import { libraryBackup, restoreLibraryBackup } from './library-backup.js?v=1.4.18';
-import { limitDraftStories } from './draft-retention.js?v=1.4.18';
-import { readerFullscreen, readingIcon } from './reader-fullscreen.js?v=1.4.18';
-import { loadDefaultAvatars, getCachedDefaultAvatars } from './avatar-loader.js?v=1.4.18';
-import { installLauncherStyle } from './launcher.js?v=1.4.18';
-import { completionSound } from './completion-sound.js?v=1.4.18';
-import { filterScripts, newScriptDraft, saveScriptDraft, scriptModeLabel, scriptToPrompt, parseTags, parseScriptImport, prepareScriptImport, formatScriptExport } from './scripts.js?v=1.4.18';
-import { migrateStickerCatalogue } from './default-stickers.js?v=1.4.18';
-import { htmlFilterRules } from './html-filters.js?v=1.4.18';
-import { probeConnection } from './connection-test.js?v=1.4.18';
-import { LibrarySync, sharedState, applyShared, equalSync } from './library-sync.js?v=1.4.18';
-import { AutoSync } from './auto-sync.js?v=1.4.18';
-import { readerToken } from './regex-card.js?v=1.4.18';
-import { syncCharacterBooks } from './character-sources.js?v=1.4.18';
-import { ReaderAssets } from './reader-assets.js?v=1.4.18';
-import { defaultRegexSelection, selectedRegexRules, extractThinkingBlocks, parseThinkTagList } from './preset-regex.js?v=1.4.18';
-import { generateTitle } from './story-title.js?v=1.4.18';
-import { parsePhoneReport, serializePhone, safeStickerUrl, editablePhoneText, savePhoneEdit, phoneSourceBlock, captureStickerSnapshot } from './phone-format.js?v=1.4.18';
-import { PROSE_PREVIEW_TITLE, PROSE_PREVIEW_CONTENT } from './theme-preview.js?v=1.4.18';
-import { VERSION, modeLabel, clone, id, newStory, appendChapter, snapshotChapterSwipe, invalidateSummaries, removeCategory } from './model.js?v=1.4.18';
-import { LibraryStore } from './storage.js?v=1.4.18';
-import { BUILTIN_THEMES, validateTheme, resolveTheme, captureReadingTheme, resolveChapterTheme, removeImportedTheme } from './themes.js?v=1.4.18';
-import { renderReader, buildTypographyCss, loadPhoneCss } from './reader.js?v=1.4.18';
-import { proseDiagnosticText, originalProse } from './prose-diagnostics.js?v=1.4.18';
-import { cleanHtml, htmlIssue, htmlDocument, HTML_SANDBOX } from './html-work.js?v=1.4.18';
-import { PHONE_EXAMPLES } from './phone-examples.js?v=1.4.18';
-import { phoneIcon } from './phone-assets.js?v=1.4.18';
-import { generateChapter, ensureSummaries, contentLength } from './generation.js?v=1.4.18';
-import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.18';
-import { forceStopAutoRetry, getAutoRetryRuntimeState } from './auto-retry.js?v=1.4.18';
-import { errorRecord } from './errors.js?v=1.4.18';
-import { categoryFiles, makeZip, download } from './archive.js?v=1.4.18';
-import { canExportText, storyHtmlFile, storyTextFile } from './story-export.js?v=1.4.18';
-import { normalizeMemorySource } from './baibai-memory.js?v=1.4.18';
-import { el, button, label, sourceRow } from './ui-dom.js?v=1.4.18';
-import { openPromptViewerModal } from './prompt-viewer-ui.js?v=1.4.18';
-import { openMemoryInspectorModal } from './memory-inspector-ui.js?v=1.4.18';
-import { openAutoRetryConsoleModal, openAutoRetrySettingsUiModal } from './auto-retry-ui.js?v=1.4.18';
-import { buildLibraryPage } from './library-page.js?v=1.4.18';
+import { readStickerFiles, localStickerUrl } from './sticker-files.js?v=1.4.19';
+import { phoneAppearance, avatarUrl, avatarFile, checkAvatarImage } from './phone-appearance.js?v=1.4.19';
+import { libraryBackup, restoreLibraryBackup } from './library-backup.js?v=1.4.19';
+import { limitDraftStories } from './draft-retention.js?v=1.4.19';
+import { readerFullscreen, readingIcon } from './reader-fullscreen.js?v=1.4.19';
+import { loadDefaultAvatars, getCachedDefaultAvatars } from './avatar-loader.js?v=1.4.19';
+import { installLauncherStyle } from './launcher.js?v=1.4.19';
+import { completionSound } from './completion-sound.js?v=1.4.19';
+import { filterScripts, newScriptDraft, saveScriptDraft, scriptModeLabel, scriptToPrompt, parseTags, parseScriptImport, prepareScriptImport, formatScriptExport } from './scripts.js?v=1.4.19';
+import { migrateStickerCatalogue } from './default-stickers.js?v=1.4.19';
+import { htmlFilterRules } from './html-filters.js?v=1.4.19';
+import { probeConnection } from './connection-test.js?v=1.4.19';
+import { LibrarySync, sharedState, applyShared, equalSync } from './library-sync.js?v=1.4.19';
+import { AutoSync } from './auto-sync.js?v=1.4.19';
+import { readerToken } from './regex-card.js?v=1.4.19';
+import { syncCharacterBooks } from './character-sources.js?v=1.4.19';
+import { ReaderAssets } from './reader-assets.js?v=1.4.19';
+import { defaultRegexSelection, selectedRegexRules, extractThinkingBlocks, parseThinkTagList } from './preset-regex.js?v=1.4.19';
+import { generateTitle } from './story-title.js?v=1.4.19';
+import { parsePhoneReport, serializePhone, safeStickerUrl, editablePhoneText, savePhoneEdit, phoneSourceBlock, captureStickerSnapshot } from './phone-format.js?v=1.4.19';
+import { PROSE_PREVIEW_TITLE, PROSE_PREVIEW_CONTENT } from './theme-preview.js?v=1.4.19';
+import { VERSION, modeLabel, clone, id, newStory, appendChapter, snapshotChapterSwipe, invalidateSummaries, removeCategory } from './model.js?v=1.4.19';
+import { LibraryStore } from './storage.js?v=1.4.19';
+import { BUILTIN_THEMES, validateTheme, resolveTheme, captureReadingTheme, resolveChapterTheme, removeImportedTheme } from './themes.js?v=1.4.19';
+import { renderReader, buildTypographyCss, loadPhoneCss } from './reader.js?v=1.4.19';
+import { proseDiagnosticText, originalProse } from './prose-diagnostics.js?v=1.4.19';
+import { cleanHtml, htmlIssue, htmlDocument, HTML_SANDBOX } from './html-work.js?v=1.4.19';
+import { PHONE_EXAMPLES } from './phone-examples.js?v=1.4.19';
+import { phoneIcon } from './phone-assets.js?v=1.4.19';
+import { generateChapter, ensureSummaries, contentLength } from './generation.js?v=1.4.19';
+import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.19';
+import { forceStopAutoRetry, getAutoRetryRuntimeState } from './auto-retry.js?v=1.4.19';
+import { errorRecord } from './errors.js?v=1.4.19';
+import { categoryFiles, makeZip, download } from './archive.js?v=1.4.19';
+import { canExportText, storyHtmlFile, storyTextFile } from './story-export.js?v=1.4.19';
+import { normalizeMemorySource } from './baibai-memory.js?v=1.4.19';
+import { el, button, label, sourceRow } from './ui-dom.js?v=1.4.19';
+import { openPromptViewerModal } from './prompt-viewer-ui.js?v=1.4.19';
+import { openMemoryInspectorModal } from './memory-inspector-ui.js?v=1.4.19';
+import { openAutoRetryConsoleModal, openAutoRetrySettingsUiModal } from './auto-retry-ui.js?v=1.4.19';
+import { buildLibraryPage } from './library-page.js?v=1.4.19';
 
 function chevron(kind = 'down') {
   const node = el('span', { class: 'chevron', 'aria-hidden': true });
@@ -2110,13 +2110,14 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
       notify('正在仅热重载瞬息插件（不会刷新酒馆）…');
       await globalThis.__shunxiHotReload__({ reopenTab: tab, forceOpen: dialog.open });
     });
+    const ctxDiag = s.readContext && typeof host.readContextSnapshot === 'function' ? host.readContextSnapshot(s) : null;
     return el('section', { class: 'page settings-page' }, el('div', { class: 'page-heading' }, el('h1', {}, '设置', el('small', { class: 'muted', style: 'font-size:12px;font-weight:400;margin-left:8px' }, `v${VERSION}`)), el('div', { style: 'display:flex;gap:8px;align-items:center' }, button('热重载插件', runHotReload, { class: 'text-button', title: '仅清理瞬息自身缓存并重新加载插件界面，不会刷新或重启酒馆' }), button('刷新酒馆资料', () => refreshCatalog(), { class: 'text-button' }))),
       el('section', { class: 'settings-group' }, el('h2', {}, '人物与资料'),
         el('div', { class: 'sources-compact' }, sourceRow('当前角色', el('div', { class: 'source-text' }, el('strong', {}, catalog.currentCharacter || '未打开角色聊天'))),
           sourceRow('当前面具', el('div', { class: 'source-text persona-current' }, el('strong', {}, s.personaMode === 'custom' ? s.customPersonaName || '我' : catalog.currentPersona || '我'), (() => { const arrow = button('', editPersona, { class: 'source-arrow icon-button', 'aria-label': '编辑当前面具' }); arrow.innerHTML = phoneIcon('arrow'); return arrow; })())),
           sourceSelector('preset'), regexSelector(), regexSelector('character'), sourceSelector('book')),
-        el('div', { class: 'context-row' }, el('label', { class: 'check-row' }, el('input', { type: 'checkbox', checked: s.readContext, onChange: e => { update('readContext', e.target.checked); render(); } }), '读取正文上下文'),
-          el('input', { type: 'number', min: 1, max: 100000, value: s.contextCount, disabled: !s.readContext, 'aria-label': '读取最近消息数', onChange: e => { update('contextCount', Math.min(100000, Math.max(1, Math.floor(Number(e.target.value)) || 10))); e.target.value = s.contextCount; } }), el('small', {}, '条（无字符上限，正文生成中也可直接读取并生成番外）')),
+        el('div', { class: 'context-row' }, el('label', { class: 'check-row' }, el('input', { type: 'checkbox', checked: s.readContext, onChange: e => { update('readContext', e.target.checked); queueMicrotask(() => { if (!disposed && tab === 'settings') render(); }); } }), '读取正文上下文'),
+          el('input', { type: 'number', min: 1, max: 100000, value: s.contextCount, disabled: !s.readContext, 'aria-label': '读取最近消息数', onInput: e => { const n = Math.floor(Number(e.target.value)); if (e.target.value !== '' && Number.isFinite(n) && n >= 1 && n <= 100000) update('contextCount', n); }, onChange: e => { update('contextCount', Math.min(100000, Math.max(1, Math.floor(Number(e.target.value)) || 10))); e.target.value = s.contextCount; queueMicrotask(() => { if (!disposed && tab === 'settings') render(); }); } }), el('small', {}, ctxDiag ? `条（当前可读取 ${ctxDiag.context.length}/${ctxDiag.nonEmpty} 条非空消息，酒馆 chat 共 ${ctxDiag.totalChat} 条）` : '条（无字符上限，正文生成中也可直接读取并生成番外）')),
         (() => {
           const memSource = normalizeMemorySource(s);
           const summaryFloors = s.memorySummaryFloors ?? 25;

@@ -1,4 +1,4 @@
-import { DEFAULT_STICKERS } from './default-stickers.js?v=1.4.18';
+import { DEFAULT_STICKERS } from './default-stickers.js?v=1.4.19';
 // Offline examples for the reading-style selector and simulated generation.
 export const PHONE_EXAMPLES = [
   { type: 'text', sender: 'char', time: '23:48', text: '到家了吗？雨好像又大了。' },
