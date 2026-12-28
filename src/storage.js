@@ -1,7 +1,7 @@
-import { normalizeState, clone, id } from './model.js?v=1.4.19';
-import { packAvatars, unpackAvatars, avatarReferences } from './avatar-assets.js?v=1.4.19';
-import {LibraryVersions,VERSION_STORES} from './storage-versions.js?v=1.4.19';
-import {StorageCompute} from './storage-compute.js?v=1.4.19';
+import { normalizeState, clone, id } from './model.js?v=1.4.20';
+import { packAvatars, unpackAvatars, avatarReferences } from './avatar-assets.js?v=1.4.20';
+import {LibraryVersions,VERSION_STORES} from './storage-versions.js?v=1.4.20';
+import {StorageCompute} from './storage-compute.js?v=1.4.20';
 
 function createMemoryIDBFactory() {
   const dbs = new Map();

@@ -5,7 +5,7 @@
 //   - Latest `maxSummaryFloors` (e.g. 100) floors are sent verbatim in the direct recent window.
 //   - Earlier floors OUTSIDE the window (e.g. the previous 500 floors) are indexed with BM25
 //     and recalled when relevant to the prompt / continuation request (plus official readContext()).
-import { splitRecentAndOlder, bm25RecallOlder } from './memory-recall.js?v=1.4.19';
+import { splitRecentAndOlder, bm25RecallOlder } from './memory-recall.js?v=1.4.20';
 
 const MAX_SUMMARY_FLOORS = 25;
 const MAX_OLDER_RECALL_FLOORS = 18;
@@ -169,7 +169,7 @@ const MATTER_STATUS_LABELS = {
   paused: '暂停',
 };
 
-function formatQianshiData(qianshiSnap, query = '', focusQuery = '') {
+function formatQianshiData(qianshiSnap, query = '', focusQuery = '', enableRecall = true) {
   if (!qianshiSnap || qianshiSnap.status !== 'ready') {
     return { mainlineText: '', mainlineCount: 0, timelineText: '', timelineCount: 0, progressText: '' };
   }
@@ -180,7 +180,7 @@ function formatQianshiData(qianshiSnap, query = '', focusQuery = '') {
   const validMatters = rawMatters.filter(m => m && (normalizeText(m.title) || normalizeText(m.description)));
   const activeMatters = validMatters.filter(m => m.following || m.status === 'inProgress' || m.status === 'planned');
   const inactiveMatters = validMatters.filter(m => !(m.following || m.status === 'inProgress' || m.status === 'planned'));
-  const recalledInactive = hasQ && inactiveMatters.length
+  const recalledInactive = enableRecall && hasQ && inactiveMatters.length
     ? bm25RecallOlder(inactiveMatters, {
       query,
       focusQuery,
@@ -321,7 +321,9 @@ function collectMyriadKnotsSync(api, qianshiApi, options = {}) {
         const snapHostId = normalizeText(promptSnap.identity?.hostChatId);
         if (!expectedHostChatId || !snapHostId || snapHostId === expectedHostChatId) {
           prequelText = normalizeText(promptSnap.prequel?.text);
-          officialRecallText = normalizeText(promptSnap.recall?.text);
+          if (enableRecall) {
+            officialRecallText = normalizeText(promptSnap.recall?.text);
+          }
         }
       }
     } catch {}
@@ -360,7 +362,7 @@ function collectMyriadKnotsSync(api, qianshiApi, options = {}) {
     : { totalCount: 0, recentCount: 0, olderPoolCount: 0, recalledCount: 0, recentText: '', recalledText: '' };
   const cseRes = snapshot ? formatCse(snapshot.cse?.currentSubjects) : { text: '', count: 0 };
   const peopleRes = snapshot ? formatPeople(snapshot.people?.items) : { text: '', count: 0 };
-  const qianshi = formatQianshiData(qianshiSnap, query, focusQuery);
+  const qianshi = formatQianshiData(qianshiSnap, query, focusQuery, enableRecall);
   const { sections, body, promptMessage } = buildSectionsAndPrompt({
     olderRecall: floorsRes,
     officialRecallText,
@@ -477,7 +479,7 @@ export async function readMyriadKnotsStructured(root = globalThis, options = {})
     } catch {}
   }
 
-  // 2) Latest prepared prompt snapshot (prequel + main-chat recall)
+  // 2) Latest prepared prompt snapshot (prequel + optional main-chat recall)
   let prequelText = '';
   let promptRecallText = '';
   if (typeof api.getPromptSnapshot === 'function') {
@@ -487,7 +489,9 @@ export async function readMyriadKnotsStructured(root = globalThis, options = {})
         const snapHostId = normalizeText(promptSnap.identity?.hostChatId);
         if (!expectedHostChatId || !snapHostId || snapHostId === expectedHostChatId) {
           prequelText = normalizeText(promptSnap.prequel?.text);
-          promptRecallText = normalizeText(promptSnap.recall?.text);
+          if (enableRecall) {
+            promptRecallText = normalizeText(promptSnap.recall?.text);
+          }
         }
       }
     } catch {}
@@ -542,7 +546,7 @@ export async function readMyriadKnotsStructured(root = globalThis, options = {})
 
   const cseRes = snapshot ? formatCse(snapshot.cse?.currentSubjects) : { text: '', count: 0 };
   const peopleRes = snapshot ? formatPeople(snapshot.people?.items) : { text: '', count: 0 };
-  const qianshi = formatQianshiData(qianshiSnap, query, focusQuery);
+  const qianshi = formatQianshiData(qianshiSnap, query, focusQuery, enableRecall);
   const { sections, body, promptMessage } = buildSectionsAndPrompt({
     olderRecall: floorsRes,
     officialRecallText,

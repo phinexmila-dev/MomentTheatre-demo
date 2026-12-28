@@ -1,9 +1,9 @@
-import { el, button, estimateTokens } from './ui-dom.js?v=1.4.19';
-import { clone } from './model.js?v=1.4.19';
-import { syncCharacterBooks } from './character-sources.js?v=1.4.19';
-import { selectedRegexRules } from './preset-regex.js?v=1.4.19';
-import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.19';
-import { normalizeMemorySource } from './baibai-memory.js?v=1.4.19';
+import { el, button, estimateTokens } from './ui-dom.js?v=1.4.20';
+import { clone } from './model.js?v=1.4.20';
+import { syncCharacterBooks } from './character-sources.js?v=1.4.20';
+import { selectedRegexRules } from './preset-regex.js?v=1.4.20';
+import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.20';
+import { normalizeMemorySource } from './baibai-memory.js?v=1.4.20';
 
 export function openPromptViewerModal({
   initialScope = 'auto',

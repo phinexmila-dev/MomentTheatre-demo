@@ -1,9 +1,9 @@
-import { phonePrompt, parsePhoneReport, serializePhone } from './phone-format.js?v=1.4.19';
-import { HTML_PROMPT, HTML_CONTINUE_PROMPT, summarizeHtmlForContext } from './html-work.js?v=1.4.19';
-import { expandPrompt, macroContext } from './prompt-macros.js?v=1.4.19';
-import { shouldTrigger, promptRole, injectHistory } from './prompt-injection.js?v=1.4.19';
-import { stripDefaultFilters, applyPromptRegex } from './preset-regex.js?v=1.4.19';
-import { hasInjectedPluginMemory } from './baibai-memory.js?v=1.4.19';
+import { phonePrompt, parsePhoneReport, serializePhone } from './phone-format.js?v=1.4.20';
+import { HTML_PROMPT, HTML_CONTINUE_PROMPT, summarizeHtmlForContext } from './html-work.js?v=1.4.20';
+import { expandPrompt, macroContext } from './prompt-macros.js?v=1.4.20';
+import { shouldTrigger, promptRole, injectHistory } from './prompt-injection.js?v=1.4.20';
+import { stripDefaultFilters, applyPromptRegex } from './preset-regex.js?v=1.4.20';
+import { hasInjectedPluginMemory } from './baibai-memory.js?v=1.4.20';
 
 const string = value => typeof value === 'string' ? value : '';
 
@@ -265,16 +265,15 @@ export function buildMessages({ snapshot, prompt, mode, chapters = [], instructi
       // default: after_char (between char info and worldInfoAfter)
       const wiAfterIdx = firstSlotIdx(new Set(['worldInfoAfter']));
       const lastCoreCharIdx = lastSlotIdx(coreCharSlots);
-      // Prefer placing immediately before worldInfoAfter when char info precedes it;
-      // if missing markers were auto-appended after worldInfoAfter (macro-wrapped presets),
-      // place right after the earliest character-info block so it still sits between char info and WI_AFTER.
+      // Prefer placing immediately after the last core char block and BEFORE worldInfoAfter;
+      // fall back carefully when either side is absent or macro-wrapped.
       const firstCoreCharIdx = firstSlotIdx(coreCharSlots);
-      if (wiAfterIdx >= 0 && (lastCoreCharIdx < 0 || lastCoreCharIdx < wiAfterIdx)) {
+      if (wiAfterIdx >= 0 && lastCoreCharIdx >= 0 && lastCoreCharIdx < wiAfterIdx) {
         messages.splice(wiAfterIdx, 0, memoryMsg);
-      } else if (wiAfterIdx >= 0 && firstCoreCharIdx >= 0 && firstCoreCharIdx < wiAfterIdx) {
-        messages.splice(wiAfterIdx, 0, memoryMsg);
-      } else if (lastCoreCharIdx >= 0) {
+      } else if (lastCoreCharIdx >= 0 && (wiAfterIdx < 0 || lastCoreCharIdx > wiAfterIdx)) {
         messages.splice(lastCoreCharIdx + 1, 0, memoryMsg);
+      } else if (wiAfterIdx >= 0) {
+        messages.splice(wiAfterIdx, 0, memoryMsg);
       } else {
         messages.splice(beforeHistoryPos(), 0, memoryMsg);
       }

@@ -1,7 +1,7 @@
-import {emptyState,normalizeState,id} from './model.js?v=1.4.19';
-import {unpackAvatars,avatarReferences} from './avatar-assets.js?v=1.4.19';
-import {decodeRecords,seal,unseal,digest} from './storage-records.js?v=1.4.19';
-import {writeTransaction,readValue,readValues,deleteValue,storeKeys,completeTransaction} from './storage-idb.js?v=1.4.19';
+import {emptyState,normalizeState,id} from './model.js?v=1.4.20';
+import {unpackAvatars,avatarReferences} from './avatar-assets.js?v=1.4.20';
+import {decodeRecords,seal,unseal,digest} from './storage-records.js?v=1.4.20';
+import {writeTransaction,readValue,readValues,deleteValue,storeKeys,completeTransaction} from './storage-idb.js?v=1.4.20';
 
 export const VERSION_STORES=['accounts','avatars','libraryRecords','libraryCommits','libraryVersions'];
 const conflict=()=>Error('另一页面已修改资料或同步期间出现新输入，本次保存失败；原有效版本仍保留。');

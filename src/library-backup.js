@@ -1,7 +1,7 @@
-import { normalizeState } from './model.js?v=1.4.19';
-import { makeZip, crc32 } from './archive.js?v=1.4.19';
-import { packBundle, unpackBundle, BUNDLE_LIMIT, partName } from './data-bundle.js?v=1.4.19';
-import { canonical } from './sync-integrity.js?v=1.4.19';
+import { normalizeState } from './model.js?v=1.4.20';
+import { makeZip, crc32 } from './archive.js?v=1.4.20';
+import { packBundle, unpackBundle, BUNDLE_LIMIT, partName } from './data-bundle.js?v=1.4.20';
+import { canonical } from './sync-integrity.js?v=1.4.20';
 
 export function libraryBackup(state,health=null) {
   if(health?.writable===false)throw new Error('资料完整性尚未确认，已暂停完整备份，避免把不完整资料当作完整备份。');
