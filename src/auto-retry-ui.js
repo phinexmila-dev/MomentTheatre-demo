@@ -1,10 +1,10 @@
-import { el, button, label } from './ui-dom.js?v=1.4.17';
+import { el, button, label } from './ui-dom.js?v=1.4.18';
 import {
   getAutoRetryLogs,
   clearAutoRetryLogs,
   getAutoRetryRuntimeState,
   forceStopAutoRetry,
-} from './auto-retry.js?v=1.4.17';
+} from './auto-retry.js?v=1.4.18';
 
 export function openAutoRetryConsoleModal({
   getState,

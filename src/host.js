@@ -1,9 +1,9 @@
-import { ServerLibrary } from './sync-remote.js?v=1.4.17';
-import { clone, id } from './model.js?v=1.4.17';
-import { mountExtensionPanel } from './extension-panel.js?v=1.4.17';
-import { mountWandEntry } from './wand-entry.js?v=1.4.17';
-import { normalizeRegexRules, stripDefaultFilters } from './preset-regex.js?v=1.4.17';
-import { normalizeMemoryInjectConfig } from './prompt.js?v=1.4.17';
+import { ServerLibrary } from './sync-remote.js?v=1.4.18';
+import { clone, id } from './model.js?v=1.4.18';
+import { mountExtensionPanel } from './extension-panel.js?v=1.4.18';
+import { mountWandEntry } from './wand-entry.js?v=1.4.18';
+import { normalizeRegexRules, stripDefaultFilters } from './preset-regex.js?v=1.4.18';
+import { normalizeMemoryInjectConfig } from './prompt.js?v=1.4.18';
 import {
   readBaiBaiMemory,
   inspectBaiBaiStatus,
@@ -12,7 +12,7 @@ import {
   inspectPluginMemoryStatus,
   hasInjectedPluginMemory,
   normalizeMemorySource,
-} from './baibai-memory.js?v=1.4.17';
+} from './baibai-memory.js?v=1.4.18';
 import {
   executeWithAutoRetry,
   createMainChatAutoRetryBridge,
@@ -20,7 +20,7 @@ import {
   clearAutoRetryLogs,
   getAutoRetryRuntimeState,
   forceStopAutoRetry,
-} from './auto-retry.js?v=1.4.17';
+} from './auto-retry.js?v=1.4.18';
 
 export function normalizeEndpoint(value) {
   let url;
@@ -347,7 +347,7 @@ export class TavernHost {
     const preset = presetName ? manager?.getCompletionPresetByName(presetName) : null;
     if (presetName && !preset) throw new Error('无法读取所选 Chat Completion 预设。请刷新资料或选择不采用预设。');
     // Allow reading context and generating side stories even when SillyTavern main chat is actively generating.
-    const context = settings.readContext ? (latest.chat || []).filter(m => !m.is_system && typeof m.mes === 'string').slice(-settings.contextCount)
+    const context = settings.readContext ? (latest.chat || []).filter(m => !m.is_system && typeof m.mes === 'string').slice(-(Math.max(1, Math.floor(Number(settings.contextCount) || 10))))
       .map(m => ({ role: m.is_user ? 'user' : 'assistant', content: m.mes })) : [];
     return { character, characterKey:avatar, characterRegex:normalizeRegexRules(d.extensions?.regex_scripts), characterIndex, persona, books, presetName: presetName || '', preset: applyPresetOverrides(preset, settings.presetOverrides?.[presetName], characterIndex), context, capturedAt: Date.now() };
   }

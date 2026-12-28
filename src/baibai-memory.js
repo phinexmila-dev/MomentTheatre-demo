@@ -4,8 +4,8 @@ import {
   readMyriadKnotsMemory,
   readMyriadKnotsStructured,
   inspectMyriadKnotsStatus,
-} from './myriad-knots-memory.js?v=1.4.17';
-import { splitRecentAndOlder, bm25RecallOlder } from './memory-recall.js?v=1.4.17';
+} from './myriad-knots-memory.js?v=1.4.18';
+import { splitRecentAndOlder, bm25RecallOlder } from './memory-recall.js?v=1.4.18';
 
 export const MEMORY_SOURCE_MODES = Object.freeze(['auto', 'myriad_knots', 'baibai', 'both', 'off']);
 
@@ -450,7 +450,7 @@ export function inspectBaiBaiStatus(root = globalThis, options = {}) {
 
 export function hasInjectedPluginMemory(messages) {
   if (!Array.isArray(messages)) return false;
-  return messages.some(m => m?.role === 'system' && typeof m.content === 'string' && (
+  return messages.some(m => typeof m?.content === 'string' && (
     m.content.includes('【柏宝书当前记忆】') || m.content.includes('【千千结当前记忆】')
   ));
 }

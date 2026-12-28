@@ -1,9 +1,9 @@
-import { el, button, estimateTokens } from './ui-dom.js?v=1.4.17';
-import { clone } from './model.js?v=1.4.17';
-import { syncCharacterBooks } from './character-sources.js?v=1.4.17';
-import { selectedRegexRules } from './preset-regex.js?v=1.4.17';
-import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.17';
-import { normalizeMemorySource } from './baibai-memory.js?v=1.4.17';
+import { el, button, estimateTokens } from './ui-dom.js?v=1.4.18';
+import { clone } from './model.js?v=1.4.18';
+import { syncCharacterBooks } from './character-sources.js?v=1.4.18';
+import { selectedRegexRules } from './preset-regex.js?v=1.4.18';
+import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.18';
+import { normalizeMemorySource } from './baibai-memory.js?v=1.4.18';
 
 export function openPromptViewerModal({
   initialScope = 'auto',
@@ -70,26 +70,33 @@ export function openPromptViewerModal({
     const s = clone(state.settings);
     let snap = null;
     let snapshotOrigin = 'live';
+    let liveSnap = null;
+    try {
+      if (host.characterSources) {
+        const detail = await host.characterSources();
+        syncCharacterBooks(state.settings, detail);
+        s.books = [...state.settings.books];
+        s.bookCharacter = detail.key;
+      }
+      liveSnap = await host.snapshot(s);
+    } catch (err) {
+      if (!activeStory?.snapshot) throw err;
+    }
     if (isContinuation && activeStory?.snapshot) {
       snap = clone(activeStory.snapshot);
       snapshotOrigin = 'story';
-    } else {
-      try {
-        if (host.characterSources) {
-          const detail = await host.characterSources();
-          syncCharacterBooks(state.settings, detail);
-          s.books = [...state.settings.books];
-          s.bookCharacter = detail.key;
-        }
-        snap = await host.snapshot(s);
-      } catch (err) {
-        if (activeStory?.snapshot) {
-          snap = clone(activeStory.snapshot);
-          snapshotOrigin = 'story';
-        } else {
-          throw err;
-        }
+      // Always reflect live main-chat context toggle/count in preview so users immediately
+      // see changes when toggling 读取正文上下文 or sending new messages in SillyTavern.
+      if (liveSnap) {
+        snap.context = s.readContext ? (liveSnap.context || []) : [];
+        if (s.readContext) snapshotOrigin = 'story+live-context';
       }
+    } else if (liveSnap) {
+      snap = liveSnap;
+      snapshotOrigin = 'live';
+    } else if (activeStory?.snapshot) {
+      snap = clone(activeStory.snapshot);
+      snapshotOrigin = 'story';
     }
     const mode = isContinuation ? (activeStory.continuationMode || activeStory.mode) : state.draft.mode;
     const promptText = isContinuation
@@ -258,11 +265,13 @@ export function openPromptViewerModal({
     const joinedTexts = rawMsgs.map(m => (typeof m.content === 'string' ? m.content : JSON.stringify(m.content || '')));
     const totalChars = joinedTexts.reduce((n, t) => n + t.length, 0);
     const totalTokens = joinedTexts.reduce((n, t) => n + estimateTokens(t), 0);
-    const snapLabel = currentData.snapshotOrigin === 'story' && currentData.snapshotTime
-      ? `故事快照：${new Date(currentData.snapshotTime).toLocaleTimeString('zh-CN')}`
-      : currentData.snapshotOrigin === 'live'
-        ? '实时快照'
-        : '';
+    const snapLabel = currentData.snapshotOrigin === 'story+live-context'
+      ? '故事设定 + 实时上下文'
+      : currentData.snapshotOrigin === 'story' && currentData.snapshotTime
+        ? `故事快照：${new Date(currentData.snapshotTime).toLocaleTimeString('zh-CN')}`
+        : currentData.snapshotOrigin === 'live'
+          ? '实时快照'
+          : '';
     statusLine.replaceChildren(
       el('span', {}, el('strong', {}, currentData.stage || '提示词')),
       el('span', {}, `消息数：${rawMsgs.length} 条`),

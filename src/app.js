@@ -1,44 +1,44 @@
-import { readStickerFiles, localStickerUrl } from './sticker-files.js?v=1.4.17';
-import { phoneAppearance, avatarUrl, avatarFile, checkAvatarImage } from './phone-appearance.js?v=1.4.17';
-import { libraryBackup, restoreLibraryBackup } from './library-backup.js?v=1.4.17';
-import { limitDraftStories } from './draft-retention.js?v=1.4.17';
-import { readerFullscreen, readingIcon } from './reader-fullscreen.js?v=1.4.17';
-import { loadDefaultAvatars, getCachedDefaultAvatars } from './avatar-loader.js?v=1.4.17';
-import { installLauncherStyle } from './launcher.js?v=1.4.17';
-import { completionSound } from './completion-sound.js?v=1.4.17';
-import { filterScripts, newScriptDraft, saveScriptDraft, scriptModeLabel, scriptToPrompt, parseTags, parseScriptImport, prepareScriptImport, formatScriptExport } from './scripts.js?v=1.4.17';
-import { migrateStickerCatalogue } from './default-stickers.js?v=1.4.17';
-import { htmlFilterRules } from './html-filters.js?v=1.4.17';
-import { probeConnection } from './connection-test.js?v=1.4.17';
-import { LibrarySync, sharedState, applyShared, equalSync } from './library-sync.js?v=1.4.17';
-import { AutoSync } from './auto-sync.js?v=1.4.17';
-import { readerToken } from './regex-card.js?v=1.4.17';
-import { syncCharacterBooks } from './character-sources.js?v=1.4.17';
-import { ReaderAssets } from './reader-assets.js?v=1.4.17';
-import { defaultRegexSelection, selectedRegexRules, extractThinkingBlocks, parseThinkTagList } from './preset-regex.js?v=1.4.17';
-import { generateTitle } from './story-title.js?v=1.4.17';
-import { parsePhoneReport, serializePhone, safeStickerUrl, editablePhoneText, savePhoneEdit, phoneSourceBlock, captureStickerSnapshot } from './phone-format.js?v=1.4.17';
-import { PROSE_PREVIEW_TITLE, PROSE_PREVIEW_CONTENT } from './theme-preview.js?v=1.4.17';
-import { VERSION, modeLabel, clone, id, newStory, appendChapter, snapshotChapterSwipe, invalidateSummaries, removeCategory } from './model.js?v=1.4.17';
-import { LibraryStore } from './storage.js?v=1.4.17';
-import { BUILTIN_THEMES, validateTheme, resolveTheme, captureReadingTheme, resolveChapterTheme, removeImportedTheme } from './themes.js?v=1.4.17';
-import { renderReader, buildTypographyCss, loadPhoneCss } from './reader.js?v=1.4.17';
-import { proseDiagnosticText, originalProse } from './prose-diagnostics.js?v=1.4.17';
-import { cleanHtml, htmlIssue, htmlDocument, HTML_SANDBOX } from './html-work.js?v=1.4.17';
-import { PHONE_EXAMPLES } from './phone-examples.js?v=1.4.17';
-import { phoneIcon } from './phone-assets.js?v=1.4.17';
-import { generateChapter, ensureSummaries, contentLength } from './generation.js?v=1.4.17';
-import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.17';
-import { forceStopAutoRetry, getAutoRetryRuntimeState } from './auto-retry.js?v=1.4.17';
-import { errorRecord } from './errors.js?v=1.4.17';
-import { categoryFiles, makeZip, download } from './archive.js?v=1.4.17';
-import { canExportText, storyHtmlFile, storyTextFile } from './story-export.js?v=1.4.17';
-import { normalizeMemorySource } from './baibai-memory.js?v=1.4.17';
-import { el, button, label, sourceRow } from './ui-dom.js?v=1.4.17';
-import { openPromptViewerModal } from './prompt-viewer-ui.js?v=1.4.17';
-import { openMemoryInspectorModal } from './memory-inspector-ui.js?v=1.4.17';
-import { openAutoRetryConsoleModal, openAutoRetrySettingsUiModal } from './auto-retry-ui.js?v=1.4.17';
-import { buildLibraryPage } from './library-page.js?v=1.4.17';
+import { readStickerFiles, localStickerUrl } from './sticker-files.js?v=1.4.18';
+import { phoneAppearance, avatarUrl, avatarFile, checkAvatarImage } from './phone-appearance.js?v=1.4.18';
+import { libraryBackup, restoreLibraryBackup } from './library-backup.js?v=1.4.18';
+import { limitDraftStories } from './draft-retention.js?v=1.4.18';
+import { readerFullscreen, readingIcon } from './reader-fullscreen.js?v=1.4.18';
+import { loadDefaultAvatars, getCachedDefaultAvatars } from './avatar-loader.js?v=1.4.18';
+import { installLauncherStyle } from './launcher.js?v=1.4.18';
+import { completionSound } from './completion-sound.js?v=1.4.18';
+import { filterScripts, newScriptDraft, saveScriptDraft, scriptModeLabel, scriptToPrompt, parseTags, parseScriptImport, prepareScriptImport, formatScriptExport } from './scripts.js?v=1.4.18';
+import { migrateStickerCatalogue } from './default-stickers.js?v=1.4.18';
+import { htmlFilterRules } from './html-filters.js?v=1.4.18';
+import { probeConnection } from './connection-test.js?v=1.4.18';
+import { LibrarySync, sharedState, applyShared, equalSync } from './library-sync.js?v=1.4.18';
+import { AutoSync } from './auto-sync.js?v=1.4.18';
+import { readerToken } from './regex-card.js?v=1.4.18';
+import { syncCharacterBooks } from './character-sources.js?v=1.4.18';
+import { ReaderAssets } from './reader-assets.js?v=1.4.18';
+import { defaultRegexSelection, selectedRegexRules, extractThinkingBlocks, parseThinkTagList } from './preset-regex.js?v=1.4.18';
+import { generateTitle } from './story-title.js?v=1.4.18';
+import { parsePhoneReport, serializePhone, safeStickerUrl, editablePhoneText, savePhoneEdit, phoneSourceBlock, captureStickerSnapshot } from './phone-format.js?v=1.4.18';
+import { PROSE_PREVIEW_TITLE, PROSE_PREVIEW_CONTENT } from './theme-preview.js?v=1.4.18';
+import { VERSION, modeLabel, clone, id, newStory, appendChapter, snapshotChapterSwipe, invalidateSummaries, removeCategory } from './model.js?v=1.4.18';
+import { LibraryStore } from './storage.js?v=1.4.18';
+import { BUILTIN_THEMES, validateTheme, resolveTheme, captureReadingTheme, resolveChapterTheme, removeImportedTheme } from './themes.js?v=1.4.18';
+import { renderReader, buildTypographyCss, loadPhoneCss } from './reader.js?v=1.4.18';
+import { proseDiagnosticText, originalProse } from './prose-diagnostics.js?v=1.4.18';
+import { cleanHtml, htmlIssue, htmlDocument, HTML_SANDBOX } from './html-work.js?v=1.4.18';
+import { PHONE_EXAMPLES } from './phone-examples.js?v=1.4.18';
+import { phoneIcon } from './phone-assets.js?v=1.4.18';
+import { generateChapter, ensureSummaries, contentLength } from './generation.js?v=1.4.18';
+import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.18';
+import { forceStopAutoRetry, getAutoRetryRuntimeState } from './auto-retry.js?v=1.4.18';
+import { errorRecord } from './errors.js?v=1.4.18';
+import { categoryFiles, makeZip, download } from './archive.js?v=1.4.18';
+import { canExportText, storyHtmlFile, storyTextFile } from './story-export.js?v=1.4.18';
+import { normalizeMemorySource } from './baibai-memory.js?v=1.4.18';
+import { el, button, label, sourceRow } from './ui-dom.js?v=1.4.18';
+import { openPromptViewerModal } from './prompt-viewer-ui.js?v=1.4.18';
+import { openMemoryInspectorModal } from './memory-inspector-ui.js?v=1.4.18';
+import { openAutoRetryConsoleModal, openAutoRetrySettingsUiModal } from './auto-retry-ui.js?v=1.4.18';
+import { buildLibraryPage } from './library-page.js?v=1.4.18';
 
 function chevron(kind = 'down') {
   const node = el('span', { class: 'chevron', 'aria-hidden': true });
@@ -603,7 +603,7 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
       button('保存剧本', saveComposerScript, { class: 'text-button', disabled: editing }),
       button('提示词查看器', () => openPromptViewer(), { class: 'text-button' })
     )));
-    const promptInput = el('textarea', { rows: 3, value: state.draft.prompt, 'aria-label': '番外设定', placeholder: '想看看另一个世界的你们？写下这篇番外的设定与要求（支持 Ctrl+Enter 快捷生成）。', disabled: Boolean(task) || editing, onInput: e => { state.draft.prompt = e.target.value; scheduleSave(); }, onKeydown: e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !task && !editing) { e.preventDefault(); void run(false); } } });
+    const promptInput = el('textarea', { rows: 3, value: state.draft.prompt, 'aria-label': '番外设定', placeholder: '想看看另一个世界的你们？写下这篇番外的设定与要求（支持 Ctrl+Enter 快捷生成）。', disabled: Boolean(task) || editing, onInput: e => { state.draft.prompt = e.target.value; scheduleSave(); notifyPromptSourceChanged(); }, onKeydown: e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !task && !editing) { e.preventDefault(); void run(false); } } });
     const modes = el('fieldset', { class: 'mode-choice', disabled: Boolean(task) || editing }, el('legend', {}, '生成模式'), ['prose', 'phone', 'html'].map(value => el('label', {}, el('input', { type: 'radio', name: 'story-mode', value, checked: mode === value, onChange: () => { state.draft.mode = value; scheduleSave(); render(); } }), modeLabel(value))));
     const themeId = state.settings[mode === 'phone' ? 'phoneTheme' : 'proseTheme'];
     const autoTopUpToggle = mode !== 'html' ? el('label', { class: 'stream-setting', title: '开启后，字数或消息条数未达目标时将自动多轮补写；关闭后单轮生成即直接完成' }, el('input', { type: 'checkbox', checked: state.settings.autoTopUp === true, disabled: Boolean(task) || editing, onChange: e => { state.settings.autoTopUp = e.target.checked; scheduleSave(); render(); } }), el('span', {}, '不足自动补写')) : null;
@@ -804,7 +804,7 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
           htmlCont.hidden = !continuationOpen;
         }, { class: 'section-toggle', 'aria-expanded': continuationOpen });
         toggle.append(chevron()); page.append(toggle);
-        const input = el('textarea', { rows: 3, value: story.continuationDraft || '', placeholder: '描述下一节 HTML 篇章的剧情走向、场景或新增交互（支持 Ctrl+Enter 快捷续写）。', disabled: Boolean(task), onInput: e => { story.continuationDraft = e.target.value; scheduleSave(); }, onKeydown: e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !task && !editing) { e.preventDefault(); void run(true); } } });
+        const input = el('textarea', { rows: 3, value: story.continuationDraft || '', placeholder: '描述下一节 HTML 篇章的剧情走向、场景或新增交互（支持 Ctrl+Enter 快捷续写）。', disabled: Boolean(task), onInput: e => { story.continuationDraft = e.target.value; scheduleSave(); notifyPromptSourceChanged(); }, onKeydown: e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !task && !editing) { e.preventDefault(); void run(true); } } });
         const contGenTypeSelect = el('select', {
           'aria-label': '新一节生成类型',
           disabled: Boolean(task),
@@ -836,7 +836,7 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
         }, { class: 'section-toggle', 'aria-expanded': continuationOpen });
         toggle.append(chevron()); page.append(toggle);
         {
-          const input = el('textarea', { rows: 3, value: story.continuationDraft || '', placeholder: '想让接下来发生什么？也可以填写台词、动作或文风要求（支持 Ctrl+Enter 快捷续写）。', disabled: Boolean(task), onInput: e => { story.continuationDraft = e.target.value; scheduleSave(); }, onKeydown: e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !task && !editing) { e.preventDefault(); void run(true); } } });
+          const input = el('textarea', { rows: 3, value: story.continuationDraft || '', placeholder: '想让接下来发生什么？也可以填写台词、动作或文风要求（支持 Ctrl+Enter 快捷续写）。', disabled: Boolean(task), onInput: e => { story.continuationDraft = e.target.value; scheduleSave(); notifyPromptSourceChanged(); }, onKeydown: e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !task && !editing) { e.preventDefault(); void run(true); } } });
           const incompleteBanner = lastIncomplete ? el('div', { class: 'shield-status-box', style: 'margin-bottom:12px' },
             el('div', {}, el('strong', {}, `提示：第 ${story.chapters.length} 节尚未标记完成`), '。直接点击下方「开始续写」将自动保留现有内容并生成下一节，也可选择补足上一节：'),
             el('div', { class: 'actions', style: 'margin-top:8px' },
@@ -1672,6 +1672,7 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
       if (disposed || request !== catalogRequest) return;
       catalog = next;
       if (catalog.characterSources && syncCharacterBooks(state.settings, catalog.characterSources)) scheduleSave();
+      notifyPromptSourceChanged();
       if (tab === 'settings') render();
       if (showNotice) notify('酒馆资料列表已刷新。');
     } catch (e) { if (!disposed && request === catalogRequest && e.code !== 'CHARACTER_CHANGED') report(e, '读取酒馆资料'); }
@@ -1686,7 +1687,7 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
     clearTimeout(saveTimer); saveTimer = null;
     // Keep unconfirmed edits out of state, journals, background saves and sync.
     imageCommit = store.save({ ...state, settings: { ...state.settings, ...savedPatch } })
-      .then(() => { Object.assign(state.settings, savedPatch); });
+      .then(() => { Object.assign(state.settings, savedPatch); host.syncSettings?.(state.settings); notifyPromptSourceChanged(); });
     try { await imageCommit; try { autoSync?.changed(); autoSync?.saved(); } catch { /* The settings are already confirmed. */ } }
     catch (error) { if (pending && store.health.writable) scheduleSave(); throw error; }
     finally { imageCommit = null; }
@@ -2039,7 +2040,7 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
 
   function settingsPage() {
     const s = state.settings;
-    const update = (key, value) => { s[key] = value; scheduleSave(); notifyPromptSourceChanged(); };
+    const update = (key, value) => { s[key] = value; host.syncSettings?.(s); scheduleSave(); notifyPromptSourceChanged(); };
     const settingNumber = (title, key, min, max, hint) => label(title, el('input', { type: 'number', min, max, value: s[key], onInput: e => { const v = Number(e.target.value); if (e.target.value !== '' && Number.isFinite(v) && v >= min && v <= max) update(key, Math.floor(v)); }, onChange: e => { const v = Number(e.target.value); if (!Number.isFinite(v) || v < min || v > max) { e.target.value = s[key]; return notify(`${title}需在 ${min}–${max} 之间。`, true); } update(key, Math.floor(v)); } }), hint);
     const keyInput = el('input', { type: 'password', autocomplete: 'off', value: host.getKey(), placeholder: 'API Key', onInput: e => { try { host.setKey(e.target.value.trim()); } catch (error) { report(error); } } });
     const apiActions = el('div', { class:'api-actions' });
@@ -2138,7 +2139,7 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
               const val = e.target.value;
               update('memoryPluginSource', val);
               update('readBaiBaiMemory', val !== 'off');
-              render();
+              queueMicrotask(() => { if (!disposed && tab === 'settings') render(); });
             },
           },
             el('option', { value: 'auto', selected: memSource === 'auto' }, '自动检测（优先有数据的插件）'),
@@ -2152,7 +2153,7 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
           const injectPosSelect = el('select', {
             'aria-label': '选择记忆注入位置',
             disabled: memSource === 'off',
-            onChange: e => { update('memoryInjectPosition', e.target.value); render(); },
+            onChange: e => { update('memoryInjectPosition', e.target.value); queueMicrotask(() => { if (!disposed && tab === 'settings') render(); }); },
           },
             el('option', { value: 'top', selected: injectCfg.position === 'top' }, '最前（所有系统提示之前）'),
             el('option', { value: 'before_char', selected: injectCfg.position === 'before_char' }, '角色定义前（世界书 before 后）'),
@@ -2190,7 +2191,7 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
             'aria-label': '选择记忆消息角色',
             disabled: memSource === 'off',
             style: 'width:auto;min-width:110px',
-            onChange: e => { update('memoryInjectRole', e.target.value); render(); },
+            onChange: e => { update('memoryInjectRole', e.target.value); queueMicrotask(() => { if (!disposed && tab === 'settings') render(); }); },
           },
             el('option', { value: 'system', selected: injectCfg.role === 'system' }, 'System'),
             el('option', { value: 'user', selected: injectCfg.role === 'user' }, 'User'),

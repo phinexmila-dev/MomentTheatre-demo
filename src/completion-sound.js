@@ -3,7 +3,7 @@
 // The 99 KB audio payload is dynamically imported on first use to keep startup fast.
 let audioModulePromise = null;
 function loadCompletionAudio() {
-  audioModulePromise ||= import('./completion-audio.js?v=1.4.17')
+  audioModulePromise ||= import('./completion-audio.js?v=1.4.18')
     .then(mod => mod.COMPLETION_AUDIO)
     .catch(() => { audioModulePromise = null; return null; });
   return audioModulePromise;

@@ -4,7 +4,7 @@ let cachedAvatars = null;
 
 export function loadDefaultAvatars() {
   if (cachedAvatars) return Promise.resolve(cachedAvatars);
-  avatarModulePromise ||= import('./avatar-data.js?v=1.4.17')
+  avatarModulePromise ||= import('./avatar-data.js?v=1.4.18')
     .then(mod => {
       cachedAvatars = { USER_AVATAR: mod.USER_AVATAR, CHAR_AVATAR: mod.CHAR_AVATAR };
       return cachedAvatars;
