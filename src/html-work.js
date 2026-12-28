@@ -1,4 +1,4 @@
-import { filterHtmlDocument } from './html-filters.js?v=1.4.15';
+import { filterHtmlDocument } from './html-filters.js?v=1.4.16';
 export const HTML_SANDBOX = 'allow-scripts';
 // Locate the document without rewriting its scripts, styles, comments or text.
 // The masked copy is only used for finding the start; editable source stays exact.

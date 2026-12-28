@@ -1,7 +1,7 @@
 // Only lengths and rule positions leave this module. Never include story text,
 // titles, names, expressions, replacement templates, URLs or credentials.
-import { stripDefaultFilters } from './preset-regex.js?v=1.4.15';
-import { extractTitle } from './story-title.js?v=1.4.15';
+import { stripDefaultFilters } from './preset-regex.js?v=1.4.16';
+import { extractTitle } from './story-title.js?v=1.4.16';
 export const originalProse = chapter => chapter.sourceContent || chapter.content || '';
 export function emptyProseIssue(chapter, rendered) {
   // Be deliberately conservative: non-text HTML can render through CSS,

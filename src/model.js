@@ -1,13 +1,13 @@
-import { recoverStoryTitle } from './story-title.js?v=1.4.15';
-import { phoneAppearance as normalizePhoneAppearance } from './phone-appearance.js?v=1.4.15';
-import { normalizeStickers } from './phone-format.js?v=1.4.15';
-import { DEFAULT_STICKERS } from './default-stickers.js?v=1.4.15';
-import { normalizeRegexRules } from './preset-regex.js?v=1.4.15';
-import { captureReadingTheme, resolveTheme, resolveLegacyTheme, validateTheme, BUILTIN_THEMES, THEME_ALIASES, RETIRED_THEME_IDS } from './themes.js?v=1.4.15';
+import { recoverStoryTitle } from './story-title.js?v=1.4.16';
+import { phoneAppearance as normalizePhoneAppearance } from './phone-appearance.js?v=1.4.16';
+import { normalizeStickers } from './phone-format.js?v=1.4.16';
+import { DEFAULT_STICKERS } from './default-stickers.js?v=1.4.16';
+import { normalizeRegexRules } from './preset-regex.js?v=1.4.16';
+import { captureReadingTheme, resolveTheme, resolveLegacyTheme, validateTheme, BUILTIN_THEMES, THEME_ALIASES, RETIRED_THEME_IDS } from './themes.js?v=1.4.16';
 
-import { createId } from './id.js?v=1.4.15';
+import { createId } from './id.js?v=1.4.16';
 
-export const VERSION = '1.4.15';
+export const VERSION = '1.4.16';
 export const DEFAULT_THINK_TAGS = 'think, thinking, cot, chain_of_thought, thought, antthinking';
 export const normalizeMode = mode => ['prose', 'phone', 'html'].includes(mode) ? mode : 'prose';
 export const modeLabel = mode => ({ prose: '正文', phone: '小手机', html: 'HTML' }[mode] || '正文');
@@ -71,13 +71,52 @@ export function removeCategory(state, categoryId) {
   state.categories = state.categories.filter(c => c.id !== categoryId);
   for (const story of state.stories) story.categoryIds = story.categoryIds.filter(c => c !== categoryId);
 }
-export function filterStories(state, { category = 'all', tag = '', query = '' } = {}) {
+export function filterStories(state, {
+  category = 'all',
+  tag = '',
+  query = '',
+  mode = 'all',
+  character = '',
+  sort = 'updated_desc',
+} = {}) {
   const needle = query.trim().toLocaleLowerCase();
-  return state.stories.filter(s => s.saved)
+  const charNeedle = character.trim().toLocaleLowerCase();
+  const terms = needle ? needle.split(/\s+/).filter(Boolean) : [];
+  const filtered = state.stories
+    .filter(s => s.saved)
     .filter(s => category === 'all' || (category === 'uncategorized' ? s.categoryIds.length === 0 : s.categoryIds.includes(category)))
     .filter(s => !tag || s.tags.includes(tag))
-    .filter(s => !needle || `${s.title}\n${s.prompt}\n${s.tags.join(' ')}`.toLocaleLowerCase().includes(needle))
-    .sort((a, b) => b.updatedAt - a.updatedAt);
+    .filter(s => {
+      if (!mode || mode === 'all') return true;
+      const modes = new Set((s.chapters || []).map(ch => ch.mode || s.mode));
+      if (!modes.size) modes.add(s.mode);
+      if (mode === 'mixed') return modes.size > 1;
+      return modes.has(mode);
+    })
+    .filter(s => {
+      if (!charNeedle) return true;
+      return String(s.snapshot?.character?.name || '').trim().toLocaleLowerCase() === charNeedle;
+    })
+    .filter(s => {
+      if (!terms.length) return true;
+      const haystack = [
+        s.title,
+        s.prompt,
+        s.tags.join(' '),
+        s.snapshot?.character?.name || '',
+        ...(s.chapters || []).flatMap(ch => [ch.subtitle || '', ch.instruction || '', ch.content || '']),
+      ].join('\n').toLocaleLowerCase();
+      return terms.every(term => haystack.includes(term));
+    });
+
+  const chapterCount = s => (s.chapters || []).length;
+  return filtered.sort((a, b) => {
+    if (sort === 'updated_asc') return (a.updatedAt || 0) - (b.updatedAt || 0);
+    if (sort === 'chapters_desc') return chapterCount(b) - chapterCount(a) || (b.updatedAt || 0) - (a.updatedAt || 0);
+    if (sort === 'chapters_asc') return chapterCount(a) - chapterCount(b) || (b.updatedAt || 0) - (a.updatedAt || 0);
+    if (sort === 'title_asc') return String(a.title || '').localeCompare(String(b.title || ''), 'zh-CN');
+    return (b.updatedAt || 0) - (a.updatedAt || 0);
+  });
 }
 function assert(condition, message) { if (!condition) throw new Error(message); }
 function list(value, max, label) { assert(Array.isArray(value) && value.length <= max, `${label}格式或数量不正确。`); return value; }

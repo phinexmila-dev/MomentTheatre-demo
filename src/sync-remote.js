@@ -1,7 +1,7 @@
-import {id} from './model.js?v=1.4.15';
-import {validateShared} from './library-sync.js?v=1.4.15';
-import {canonical,sha256} from './sync-integrity.js?v=1.4.15';
-import {packBundle,unpackBundle,validateBundle,validatePart,partName} from './data-bundle.js?v=1.4.15';
+import {id} from './model.js?v=1.4.16';
+import {validateShared} from './library-sync.js?v=1.4.16';
+import {canonical,sha256} from './sync-integrity.js?v=1.4.16';
+import {packBundle,unpackBundle,validateBundle,validatePart,partName} from './data-bundle.js?v=1.4.16';
 
 export const SYNC_INDEX='momenttheatre-sync-v1.json';
 export const SYNC_LIMIT=50000000;

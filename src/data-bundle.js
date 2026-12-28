@@ -1,5 +1,5 @@
-import { canonical, sha256 } from './sync-integrity.js?v=1.4.15';
-import { packAvatars, unpackAvatars, avatarReferences, avatarHash } from './avatar-assets.js?v=1.4.15';
+import { canonical, sha256 } from './sync-integrity.js?v=1.4.16';
+import { packAvatars, unpackAvatars, avatarReferences, avatarHash } from './avatar-assets.js?v=1.4.16';
 
 export const BUNDLE_LIMIT = 512 * 1024 * 1024;
 export const PART_CHARS = 512 * 1024;

@@ -280,3 +280,61 @@ button:hover{background:transparent}.primary:hover{background:var(--ink);opacity
     padding: calc(4px + var(--safe-top)) 16px 0;
   }
 }
+
+/* 1.4.16: Enhanced long-story search, multi-facet filters, and pagination */
+.library-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.library-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.library-selects select {
+  flex: 1 1 140px;
+  min-width: 0;
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.library-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0 6px;
+  font-size: 12px;
+}
+.story-snippet {
+  grid-column: 1 / 3;
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.library-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 20px 0 6px;
+}
+@media (max-width: 700px) {
+  .library-controls input[type="search"],
+  .library-selects select {
+    font-size: 16px;
+  }
+  .library-selects {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .library-selects select {
+    padding: 7px 6px;
+    font-size: 13px;
+  }
+}

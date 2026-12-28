@@ -1,10 +1,11 @@
-import { USER_AVATAR, CHAR_AVATAR } from './avatar-data.js?v=1.4.15';
+import { loadDefaultAvatars } from './avatar-loader.js?v=1.4.16';
 // Shared by the sandboxed reader, theme preview, and exported reading files.
-export const PHONE_CSS = `
+// Default avatars are lazy-loaded (163 KB saved on startup) and injected when needed.
+export const PHONE_CSS_BASE = `
 html{color-scheme:light}
 .phone-group .message-sender{font:11px/1.5 system-ui;opacity:.65;margin:0 0 4px;max-width:100%;overflow-wrap:anywhere}.phone-group .group-event{text-align:center;font-size:12px;opacity:.6;margin:14px 0}.phone-group .group-event .call-record{justify-content:center}.phone+.phone{margin-top:20px}
 body.phone-reader,.phone-chapter{background:transparent!important}
-.phone{--user-avatar:url("${USER_AVATAR}");--char-avatar:url("${CHAR_AVATAR}");--avatar-size:32px;--message-gap:8px}
+.phone{--avatar-size:32px;--message-gap:8px}
 .message{flex-direction:row;align-items:flex-start;gap:var(--message-gap);margin:18px 0}.message.own{flex-direction:row-reverse;align-items:flex-start}
 .message-avatar{display:block;width:var(--avatar-size);height:var(--avatar-size);flex:0 0 var(--avatar-size);border-radius:50%;background:#8882 var(--char-avatar) center/cover no-repeat}.own .message-avatar{background-image:var(--user-avatar)}
 .message-content{max-width:calc(100% - 2 * (var(--avatar-size) + var(--message-gap)));min-width:0;display:flex;flex-direction:column;align-items:flex-start}.own .message-content{align-items:flex-end}.bubble{max-width:100%;min-width:0}
@@ -52,3 +53,23 @@ body.phone-reader,.phone-chapter{background:transparent!important}
 .retracted-message{display:flex;flex-direction:column;gap:6px;font:inherit}.retract-notice{font:inherit;opacity:.55}.retract-original{font:inherit;white-space:pre-wrap}
 @media(max-width:300px){.transfer-main{gap:7px;padding:12px 10px 8px}.transfer-main>svg{width:24px;height:24px}.transfer-main strong{font-size:16px}.share-description{gap:6px}.share-description>img,.share-thumbnail{width:32px;height:32px}}
 `;
+
+export function buildPhoneCss(avatars = null) {
+  if (!avatars?.USER_AVATAR && !avatars?.CHAR_AVATAR) return PHONE_CSS_BASE;
+  const userDecl = avatars.USER_AVATAR ? `--user-avatar:url("${avatars.USER_AVATAR}");` : '';
+  const charDecl = avatars.CHAR_AVATAR ? `--char-avatar:url("${avatars.CHAR_AVATAR}");` : '';
+  return PHONE_CSS_BASE.replace(
+    '.phone{--avatar-size:32px;--message-gap:8px}',
+    `.phone{${userDecl}${charDecl}--avatar-size:32px;--message-gap:8px}`
+  );
+}
+
+export async function loadPhoneCss() {
+  try {
+    return buildPhoneCss(await loadDefaultAvatars());
+  } catch {
+    return PHONE_CSS_BASE;
+  }
+}
+
+export const PHONE_CSS = PHONE_CSS_BASE;

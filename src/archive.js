@@ -1,6 +1,6 @@
-import { cleanHtml, renderHtmlCollection } from './html-work.js?v=1.4.15';
-import { renderReader } from './reader.js?v=1.4.15';
-import { resolveChapterTheme } from './themes.js?v=1.4.15';
+import { cleanHtml, renderHtmlCollection } from './html-work.js?v=1.4.16';
+import { renderReader } from './reader.js?v=1.4.16';
+import { resolveChapterTheme } from './themes.js?v=1.4.16';
 
 const encoder = new TextEncoder();
 const crcTable = new Uint32Array(256).map((_, i) => { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
@@ -36,14 +36,14 @@ function distinctName(value, used) {
   while (used.has(result.toLocaleLowerCase())) result = `${base} (${index++})`;
   used.add(result.toLocaleLowerCase()); return result;
 }
-export function categoryFiles(state, selected = null) {
+export function categoryFiles(state, selected = null, phoneCss = undefined) {
   const categories = [...state.categories, { id: 'uncategorized', name: '未分类' }].filter(c => selected === null || selected.includes(c.id));
   const directories = new Set(), files = [];
   for (const category of categories) {
     const folder = distinctName(category.name, directories), names = new Set();
     const stories = state.stories.filter(s => s.saved && (category.id === 'uncategorized' ? !s.categoryIds.length : s.categoryIds.includes(category.id)));
     if (!stories.length) files.push({ path: `瞬息番外导出/${folder}/`, content: '' });
-    for (const story of stories) files.push({ path: `瞬息番外导出/${folder}/${distinctName(story.title, names)}.html`, content: story.mode === 'html' ? (story.chapters.length > 1 ? renderHtmlCollection(story) : cleanHtml(story.chapters[0]?.content || '', story.chapters[0]?.readingRegex, story.snapshot)) : renderReader(story, resolveChapterTheme(state, story, story.chapters[0] || {}), null, ch => resolveChapterTheme(state, story, ch)) });
+    for (const story of stories) files.push({ path: `瞬息番外导出/${folder}/${distinctName(story.title, names)}.html`, content: story.mode === 'html' ? (story.chapters.length > 1 ? renderHtmlCollection(story) : cleanHtml(story.chapters[0]?.content || '', story.chapters[0]?.readingRegex, story.snapshot)) : renderReader(story, resolveChapterTheme(state, story, story.chapters[0] || {}), null, ch => resolveChapterTheme(state, story, ch), null, phoneCss ? { phoneCss } : {}) });
   }
   return files;
 }

@@ -1,19 +1,22 @@
-import { safeName } from './archive.js?v=1.4.15';
-import { renderHtmlCollection } from './html-work.js?v=1.4.15';
-import { renderReader } from './reader.js?v=1.4.15';
-import { resolveChapterTheme } from './themes.js?v=1.4.15';
+import { safeName } from './archive.js?v=1.4.16';
+import { renderHtmlCollection } from './html-work.js?v=1.4.16';
+import { renderReader, loadPhoneCss } from './reader.js?v=1.4.16';
+import { resolveChapterTheme } from './themes.js?v=1.4.16';
 
 export const canExportText = story => story.mode !== 'html' && story.chapters.length > 0 &&
   story.chapters.every(ch => (ch.mode || story.mode) === 'prose');
 
-export function storyHtmlFile(state, story) {
+export async function storyHtmlFile(state, story) {
   if (!story.chapters.length) throw new Error('这篇番外还没有可导出的章节。');
+  const hasPhone = story.chapters.some(ch => (ch.mode || story.mode) === 'phone');
+  const phoneCss = hasPhone ? await loadPhoneCss() : undefined;
   const content = story.mode === 'html'
     ? renderHtmlCollection(story)
     : renderReader(story, resolveChapterTheme(state, story, story.chapters[0]), null, ch => resolveChapterTheme(state, story, ch), null, {
         fontSize: state.settings?.readerFontSize || 14,
         lineHeight: state.settings?.readerLineHeight || null,
         thinkTags: state.settings?.thinkTags || '',
+        phoneCss,
       });
   if (!content.trim()) throw new Error('这篇作品没有可导出的 HTML 内容。');
   return { name: safeName(story.title) + '.html', content, type: 'text/html;charset=utf-8' };
