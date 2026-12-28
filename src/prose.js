@@ -1,4 +1,4 @@
-import { MarkdownIt } from './reading-vendor.js?v=1.4.16';
+import { MarkdownIt } from './reading-vendor.js?v=1.4.17';
 
 const markdown = new MarkdownIt('zero', { html: false }).enable(['emphasis', 'strikethrough', 'escape', 'backticks', 'newline']);
 const escape = markdown.utils.escapeHtml;

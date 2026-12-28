@@ -1,44 +1,44 @@
-import { readStickerFiles, localStickerUrl } from './sticker-files.js?v=1.4.16';
-import { phoneAppearance, avatarUrl, avatarFile, checkAvatarImage } from './phone-appearance.js?v=1.4.16';
-import { libraryBackup, restoreLibraryBackup } from './library-backup.js?v=1.4.16';
-import { limitDraftStories } from './draft-retention.js?v=1.4.16';
-import { readerFullscreen, readingIcon } from './reader-fullscreen.js?v=1.4.16';
-import { loadDefaultAvatars, getCachedDefaultAvatars } from './avatar-loader.js?v=1.4.16';
-import { installLauncherStyle } from './launcher.js?v=1.4.16';
-import { completionSound } from './completion-sound.js?v=1.4.16';
-import { filterScripts, newScriptDraft, saveScriptDraft, scriptModeLabel, scriptToPrompt, parseTags, parseScriptImport, prepareScriptImport, formatScriptExport } from './scripts.js?v=1.4.16';
-import { migrateStickerCatalogue } from './default-stickers.js?v=1.4.16';
-import { htmlFilterRules } from './html-filters.js?v=1.4.16';
-import { probeConnection } from './connection-test.js?v=1.4.16';
-import { LibrarySync, sharedState, applyShared, equalSync } from './library-sync.js?v=1.4.16';
-import { AutoSync } from './auto-sync.js?v=1.4.16';
-import { readerToken } from './regex-card.js?v=1.4.16';
-import { syncCharacterBooks } from './character-sources.js?v=1.4.16';
-import { ReaderAssets } from './reader-assets.js?v=1.4.16';
-import { defaultRegexSelection, selectedRegexRules, extractThinkingBlocks, parseThinkTagList } from './preset-regex.js?v=1.4.16';
-import { generateTitle } from './story-title.js?v=1.4.16';
-import { parsePhoneReport, serializePhone, safeStickerUrl, editablePhoneText, savePhoneEdit, phoneSourceBlock, captureStickerSnapshot } from './phone-format.js?v=1.4.16';
-import { PROSE_PREVIEW_TITLE, PROSE_PREVIEW_CONTENT } from './theme-preview.js?v=1.4.16';
-import { VERSION, modeLabel, clone, id, newStory, appendChapter, snapshotChapterSwipe, invalidateSummaries, removeCategory } from './model.js?v=1.4.16';
-import { LibraryStore } from './storage.js?v=1.4.16';
-import { BUILTIN_THEMES, validateTheme, resolveTheme, captureReadingTheme, resolveChapterTheme, removeImportedTheme } from './themes.js?v=1.4.16';
-import { renderReader, buildTypographyCss, loadPhoneCss } from './reader.js?v=1.4.16';
-import { proseDiagnosticText, originalProse } from './prose-diagnostics.js?v=1.4.16';
-import { cleanHtml, htmlIssue, htmlDocument, HTML_SANDBOX } from './html-work.js?v=1.4.16';
-import { PHONE_EXAMPLES } from './phone-examples.js?v=1.4.16';
-import { phoneIcon } from './phone-assets.js?v=1.4.16';
-import { generateChapter, ensureSummaries, contentLength } from './generation.js?v=1.4.16';
-import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.16';
-import { forceStopAutoRetry, getAutoRetryRuntimeState } from './auto-retry.js?v=1.4.16';
-import { errorRecord } from './errors.js?v=1.4.16';
-import { categoryFiles, makeZip, download } from './archive.js?v=1.4.16';
-import { canExportText, storyHtmlFile, storyTextFile } from './story-export.js?v=1.4.16';
-import { normalizeMemorySource } from './baibai-memory.js?v=1.4.16';
-import { el, button, label, sourceRow } from './ui-dom.js?v=1.4.16';
-import { openPromptViewerModal } from './prompt-viewer-ui.js?v=1.4.16';
-import { openMemoryInspectorModal } from './memory-inspector-ui.js?v=1.4.16';
-import { openAutoRetryConsoleModal, openAutoRetrySettingsUiModal } from './auto-retry-ui.js?v=1.4.16';
-import { buildLibraryPage } from './library-page.js?v=1.4.16';
+import { readStickerFiles, localStickerUrl } from './sticker-files.js?v=1.4.17';
+import { phoneAppearance, avatarUrl, avatarFile, checkAvatarImage } from './phone-appearance.js?v=1.4.17';
+import { libraryBackup, restoreLibraryBackup } from './library-backup.js?v=1.4.17';
+import { limitDraftStories } from './draft-retention.js?v=1.4.17';
+import { readerFullscreen, readingIcon } from './reader-fullscreen.js?v=1.4.17';
+import { loadDefaultAvatars, getCachedDefaultAvatars } from './avatar-loader.js?v=1.4.17';
+import { installLauncherStyle } from './launcher.js?v=1.4.17';
+import { completionSound } from './completion-sound.js?v=1.4.17';
+import { filterScripts, newScriptDraft, saveScriptDraft, scriptModeLabel, scriptToPrompt, parseTags, parseScriptImport, prepareScriptImport, formatScriptExport } from './scripts.js?v=1.4.17';
+import { migrateStickerCatalogue } from './default-stickers.js?v=1.4.17';
+import { htmlFilterRules } from './html-filters.js?v=1.4.17';
+import { probeConnection } from './connection-test.js?v=1.4.17';
+import { LibrarySync, sharedState, applyShared, equalSync } from './library-sync.js?v=1.4.17';
+import { AutoSync } from './auto-sync.js?v=1.4.17';
+import { readerToken } from './regex-card.js?v=1.4.17';
+import { syncCharacterBooks } from './character-sources.js?v=1.4.17';
+import { ReaderAssets } from './reader-assets.js?v=1.4.17';
+import { defaultRegexSelection, selectedRegexRules, extractThinkingBlocks, parseThinkTagList } from './preset-regex.js?v=1.4.17';
+import { generateTitle } from './story-title.js?v=1.4.17';
+import { parsePhoneReport, serializePhone, safeStickerUrl, editablePhoneText, savePhoneEdit, phoneSourceBlock, captureStickerSnapshot } from './phone-format.js?v=1.4.17';
+import { PROSE_PREVIEW_TITLE, PROSE_PREVIEW_CONTENT } from './theme-preview.js?v=1.4.17';
+import { VERSION, modeLabel, clone, id, newStory, appendChapter, snapshotChapterSwipe, invalidateSummaries, removeCategory } from './model.js?v=1.4.17';
+import { LibraryStore } from './storage.js?v=1.4.17';
+import { BUILTIN_THEMES, validateTheme, resolveTheme, captureReadingTheme, resolveChapterTheme, removeImportedTheme } from './themes.js?v=1.4.17';
+import { renderReader, buildTypographyCss, loadPhoneCss } from './reader.js?v=1.4.17';
+import { proseDiagnosticText, originalProse } from './prose-diagnostics.js?v=1.4.17';
+import { cleanHtml, htmlIssue, htmlDocument, HTML_SANDBOX } from './html-work.js?v=1.4.17';
+import { PHONE_EXAMPLES } from './phone-examples.js?v=1.4.17';
+import { phoneIcon } from './phone-assets.js?v=1.4.17';
+import { generateChapter, ensureSummaries, contentLength } from './generation.js?v=1.4.17';
+import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.17';
+import { forceStopAutoRetry, getAutoRetryRuntimeState } from './auto-retry.js?v=1.4.17';
+import { errorRecord } from './errors.js?v=1.4.17';
+import { categoryFiles, makeZip, download } from './archive.js?v=1.4.17';
+import { canExportText, storyHtmlFile, storyTextFile } from './story-export.js?v=1.4.17';
+import { normalizeMemorySource } from './baibai-memory.js?v=1.4.17';
+import { el, button, label, sourceRow } from './ui-dom.js?v=1.4.17';
+import { openPromptViewerModal } from './prompt-viewer-ui.js?v=1.4.17';
+import { openMemoryInspectorModal } from './memory-inspector-ui.js?v=1.4.17';
+import { openAutoRetryConsoleModal, openAutoRetrySettingsUiModal } from './auto-retry-ui.js?v=1.4.17';
+import { buildLibraryPage } from './library-page.js?v=1.4.17';
 
 function chevron(kind = 'down') {
   const node = el('span', { class: 'chevron', 'aria-hidden': true });
@@ -346,19 +346,39 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
         if (!disposed && doc && doc !== html) frame.srcdoc = doc;
       }).catch(() => {});
     }
-    if (mode === 'phone' && !getCachedDefaultAvatars()) {
+    const hasPhoneChapter = index === null
+      ? story.chapters.some(ch => (ch.mode || story.mode) === 'phone')
+      : mode === 'phone';
+    const targetChapter = index === null ? null : story.chapters[index];
+    const needsDefaultUser = hasPhoneChapter && (index === null
+      ? story.chapters.some(ch => (ch.mode || story.mode) === 'phone' && !phoneAppearance(ch.phoneAppearance).userAvatar)
+      : !phoneAppearance(targetChapter?.phoneAppearance).userAvatar);
+    const needsDefaultChar = hasPhoneChapter && (index === null
+      ? story.chapters.some(ch => (ch.mode || story.mode) === 'phone' && !phoneAppearance(ch.phoneAppearance).charAvatar)
+      : !phoneAppearance(targetChapter?.phoneAppearance).charAvatar);
+    if ((needsDefaultUser || needsDefaultChar) && !getCachedDefaultAvatars()) {
       loadPhoneCss().then(phoneCss => {
         if (disposed || !frame.isConnected) return;
-      try {
-        const nextHtml = renderReader(story, themeForChapter(story.chapters[index ?? 0] || {}), index, themeForChapter, null, {
-          emptyNotice: false,
-          fontSize: state.settings.readerFontSize || 14,
-          lineHeight: state.settings.readerLineHeight || null,
-          thinkTags: state.settings.thinkTags || '',
-          phoneCss,
-        });
-        frame.srcdoc = host.prepareReaderHtml ? host.prepareReaderHtml(nextHtml) : nextHtml;
-      } catch {}
+        try {
+          const nextHtml = renderReader(story, themeForChapter(story.chapters[index ?? 0] || {}), index, themeForChapter, null, {
+            emptyNotice: false,
+            fontSize: state.settings.readerFontSize || 14,
+            lineHeight: state.settings.readerLineHeight || null,
+            thinkTags: state.settings.thinkTags || '',
+            phoneCss,
+          });
+          const nextToken = readerToken(nextHtml);
+          if (nextToken) readerTokens.set(frame, nextToken);
+          else readerTokens.delete(frame);
+          if (host.prepareReaderHtml) {
+            frame.srcdoc = host.prepareReaderHtml(nextHtml);
+          } else {
+            frame.srcdoc = nextHtml;
+            readerAssets.prepare(nextHtml, { cachedOnly: true }).then(doc => {
+              if (!disposed && frame.isConnected && doc && doc !== nextHtml) frame.srcdoc = doc;
+            }).catch(() => {});
+          }
+        } catch {}
       }).catch(() => {});
     }
     if (issues.length) {
@@ -1548,8 +1568,13 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
     const fields = [['userAvatar', '我方头像'], ['charAvatar', '对方头像']].map(([key, title]) => {
       let request = 0;
       const getFallback = () => (key === 'userAvatar' ? defaultAvatars?.USER_AVATAR : defaultAvatars?.CHAR_AVATAR) || '';
-      const img = el('img', { alt: title, referrerpolicy: 'no-referrer', src: values[key] || getFallback() });
-      const paint = value => { img.src = avatarUrl(value) || getFallback(); };
+      const initialSrc = values[key] || getFallback();
+      const img = el('img', { alt: title, referrerpolicy: 'no-referrer', ...(initialSrc ? { src: initialSrc } : {}) });
+      const paint = value => {
+        const nextSrc = avatarUrl(value) || getFallback();
+        if (nextSrc) img.src = nextSrc;
+        else img.removeAttribute('src');
+      };
       fieldPainters.push(() => paint(values[key]));
       const link = el('input', { type: 'url', value: values[key].startsWith('data:') ? '' : values[key], placeholder: values[key].startsWith('data:') ? '已选择本地图片，也可改填图片直链' : 'https://…', onInput: e => {
         request++; values[key] = e.target.value.trim(); paint(values[key]); error.hidden = true;

@@ -1,13 +1,13 @@
-import { recoverStoryTitle } from './story-title.js?v=1.4.16';
-import { phoneAppearance as normalizePhoneAppearance } from './phone-appearance.js?v=1.4.16';
-import { normalizeStickers } from './phone-format.js?v=1.4.16';
-import { DEFAULT_STICKERS } from './default-stickers.js?v=1.4.16';
-import { normalizeRegexRules } from './preset-regex.js?v=1.4.16';
-import { captureReadingTheme, resolveTheme, resolveLegacyTheme, validateTheme, BUILTIN_THEMES, THEME_ALIASES, RETIRED_THEME_IDS } from './themes.js?v=1.4.16';
+import { recoverStoryTitle } from './story-title.js?v=1.4.17';
+import { phoneAppearance as normalizePhoneAppearance } from './phone-appearance.js?v=1.4.17';
+import { normalizeStickers } from './phone-format.js?v=1.4.17';
+import { DEFAULT_STICKERS } from './default-stickers.js?v=1.4.17';
+import { normalizeRegexRules } from './preset-regex.js?v=1.4.17';
+import { captureReadingTheme, resolveTheme, resolveLegacyTheme, validateTheme, BUILTIN_THEMES, THEME_ALIASES, RETIRED_THEME_IDS } from './themes.js?v=1.4.17';
 
-import { createId } from './id.js?v=1.4.16';
+import { createId } from './id.js?v=1.4.17';
 
-export const VERSION = '1.4.16';
+export const VERSION = '1.4.17';
 export const DEFAULT_THINK_TAGS = 'think, thinking, cot, chain_of_thought, thought, antthinking';
 export const normalizeMode = mode => ['prose', 'phone', 'html'].includes(mode) ? mode : 'prose';
 export const modeLabel = mode => ({ prose: '正文', phone: '小手机', html: 'HTML' }[mode] || '正文');
@@ -71,6 +71,15 @@ export function removeCategory(state, categoryId) {
   state.categories = state.categories.filter(c => c.id !== categoryId);
   for (const story of state.stories) story.categoryIds = story.categoryIds.filter(c => c !== categoryId);
 }
+export function stripHtmlForSearch(content) {
+  return String(content || '')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function filterStories(state, {
   category = 'all',
   tag = '',
@@ -104,7 +113,11 @@ export function filterStories(state, {
         s.prompt,
         s.tags.join(' '),
         s.snapshot?.character?.name || '',
-        ...(s.chapters || []).flatMap(ch => [ch.subtitle || '', ch.instruction || '', ch.content || '']),
+        ...(s.chapters || []).flatMap(ch => {
+          const chMode = ch.mode || s.mode;
+          const body = chMode === 'html' ? stripHtmlForSearch(ch.content) : (ch.content || '');
+          return [ch.subtitle || '', ch.instruction || '', body];
+        }),
       ].join('\n').toLocaleLowerCase();
       return terms.every(term => haystack.includes(term));
     });

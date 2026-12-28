@@ -1,5 +1,5 @@
-import { el, button } from './ui-dom.js?v=1.4.16';
-import { normalizeMemorySource } from './baibai-memory.js?v=1.4.16';
+import { el, button } from './ui-dom.js?v=1.4.17';
+import { normalizeMemorySource } from './baibai-memory.js?v=1.4.17';
 
 export function openMemoryInspectorModal({
   getState,
@@ -11,7 +11,6 @@ export function openMemoryInspectorModal({
 }) {
   const state = getState();
   const activeStory = getCurrentStory();
-  const catalog = getCatalog();
   const initialQuery = (activeStory?.continuationDraft || state.draft?.prompt || activeStory?.prompt || '').trim();
   const queryInput = el('input', {
     value: initialQuery,
@@ -22,6 +21,8 @@ export function openMemoryInspectorModal({
   const contentBox = el('div', { class: 'prompt-viewer-scroll' });
   let latestResult = null;
   let activeFilter = 'all';
+  let loadSeq = 0;
+  let closed = false;
 
   const renderInspectorBody = () => {
     tabsBar.replaceChildren();
@@ -56,16 +57,18 @@ export function openMemoryInspectorModal({
   };
 
   const loadMemoryData = async () => {
+    const seq = ++loadSeq;
     statusBox.textContent = '正在读取记忆插件并执行按题召回…';
     try {
       const curSettings = getState().settings;
+      const curCatalog = getCatalog();
       const src = normalizeMemorySource(curSettings);
       const q = queryInput.value.trim();
       const participants = [
-        catalog.currentCharacter,
-        curSettings.personaMode === 'custom' ? curSettings.customPersonaName : catalog.currentPersona,
+        curCatalog.currentCharacter,
+        curSettings.personaMode === 'custom' ? curSettings.customPersonaName : curCatalog.currentPersona,
       ].filter(Boolean);
-      latestResult = await host.readPluginMemoryStructured?.({
+      const result = await host.readPluginMemoryStructured?.({
         source: src,
         maxSummaryFloors: curSettings.memorySummaryFloors ?? 25,
         enableRecall: curSettings.memoryEnableRecall !== false,
@@ -73,12 +76,15 @@ export function openMemoryInspectorModal({
         focusQuery: q,
         participantNames: participants,
       });
+      if (closed || seq !== loadSeq) return;
+      latestResult = result;
       activeFilter = 'all';
       const totalChars = latestResult?.totalChars || 0;
       const secCount = latestResult?.sections?.length || 0;
       statusBox.textContent = `${latestResult?.statusText || '未读取到记忆'} · 共 ${secCount} 个分区 / ${totalChars.toLocaleString()} 字符${latestResult?.recallUsed ? '（含召回结果）' : ''}`;
       renderInspectorBody();
     } catch (err) {
+      if (closed || seq !== loadSeq) return;
       statusBox.textContent = `读取记忆失败：${err?.message || err}`;
     }
   };
@@ -103,5 +109,6 @@ export function openMemoryInspectorModal({
     }, { class: 'outline' }),
     button('关闭', () => pop.close(), { class: 'primary' }),
   ], 'prompt-viewer-popup');
+  pop.addEventListener('close', () => { closed = true; }, { once: true });
   void loadMemoryData();
 }

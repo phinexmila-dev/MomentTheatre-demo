@@ -1,9 +1,9 @@
-import { el, button, estimateTokens } from './ui-dom.js?v=1.4.16';
-import { clone } from './model.js?v=1.4.16';
-import { syncCharacterBooks } from './character-sources.js?v=1.4.16';
-import { selectedRegexRules } from './preset-regex.js?v=1.4.16';
-import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.16';
-import { normalizeMemorySource } from './baibai-memory.js?v=1.4.16';
+import { el, button, estimateTokens } from './ui-dom.js?v=1.4.17';
+import { clone } from './model.js?v=1.4.17';
+import { syncCharacterBooks } from './character-sources.js?v=1.4.17';
+import { selectedRegexRules } from './preset-regex.js?v=1.4.17';
+import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.17';
+import { normalizeMemorySource } from './baibai-memory.js?v=1.4.17';
 
 export function openPromptViewerModal({
   initialScope = 'auto',
@@ -200,9 +200,11 @@ export function openPromptViewerModal({
   };
 
   const renderContent = () => {
+    const activeStory = getCurrentStory();
+    const canContinueNow = Boolean(activeStory?.chapters?.length);
     sourceButtons.replaceChildren(
       button('新建首节预览', () => { sourceMode = 'live-new'; void refreshData(); }, { class: sourceMode === 'live-new' ? 'active' : '' }),
-      canContinue ? button(`续写第 ${story.chapters.length + 1} 节预览`, () => { sourceMode = 'live-continue'; void refreshData(); }, { class: sourceMode === 'live-continue' ? 'active' : '' }) : null,
+      canContinueNow ? button(`续写第 ${activeStory.chapters.length + 1} 节预览`, () => { sourceMode = 'live-continue'; void refreshData(); }, { class: sourceMode === 'live-continue' ? 'active' : '' }) : null,
       button(`最近实际发送 (${logs.length})`, () => { sourceMode = 'history'; void refreshData(); }, { class: sourceMode === 'history' ? 'active' : '', disabled: !logs.length })
     );
 

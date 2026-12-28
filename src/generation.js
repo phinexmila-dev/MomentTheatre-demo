@@ -1,10 +1,10 @@
-import { parsePhoneReport, serializePhone, resolveMessageStickers, phoneSourceBlock, captureStickerSnapshot } from './phone-format.js?v=1.4.16';
-import { extractTitle } from './story-title.js?v=1.4.16';
-import { cleanHtml, htmlIssue } from './html-work.js?v=1.4.16';
-import { parsePhone } from './reader.js?v=1.4.16';
-import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.16';
-import { normalizeMemorySource } from './baibai-memory.js?v=1.4.16';
-import { stripDefaultFilters } from './preset-regex.js?v=1.4.16';
+import { parsePhoneReport, serializePhone, resolveMessageStickers, phoneSourceBlock, captureStickerSnapshot } from './phone-format.js?v=1.4.17';
+import { extractTitle } from './story-title.js?v=1.4.17';
+import { cleanHtml, htmlIssue } from './html-work.js?v=1.4.17';
+import { parsePhone } from './reader.js?v=1.4.17';
+import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.17';
+import { normalizeMemorySource } from './baibai-memory.js?v=1.4.17';
+import { stripDefaultFilters } from './preset-regex.js?v=1.4.17';
 
 export function stripNonStoryBlocks(text, customThinkTags = '') {
   return stripDefaultFilters(text, customThinkTags)

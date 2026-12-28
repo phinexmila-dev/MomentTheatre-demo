@@ -1,4 +1,4 @@
-import { clone, id, modeLabel } from './model.js?v=1.4.16';
+import { clone, id, modeLabel } from './model.js?v=1.4.17';
 
 export const scriptModeLabel = mode => mode === 'any' ? '不限' : modeLabel(mode);
 export const parseTags = value => [...new Set(value.split(/[,，\n]/).map(t => t.trim().slice(0, 60)).filter(Boolean))].slice(0, 100);

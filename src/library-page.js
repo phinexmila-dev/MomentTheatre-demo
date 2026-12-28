@@ -1,5 +1,5 @@
-import { el, button } from './ui-dom.js?v=1.4.16';
-import { filterStories, modeLabel } from './model.js?v=1.4.16';
+import { el, button } from './ui-dom.js?v=1.4.17';
+import { filterStories, modeLabel, stripHtmlForSearch } from './model.js?v=1.4.17';
 
 const PAGE_SIZE = 30;
 
@@ -30,10 +30,14 @@ function findSnippet(story, query) {
   const terms = needle.split(/\s+/).filter(Boolean);
   if (!terms.length) return '';
   const fields = [
-    ...((story.chapters || []).map((ch, idx) => ({
-      label: `第${idx + 1}节`,
-      text: String(ch.subtitle || '') + ' ' + String(ch.instruction || '') + ' ' + String(ch.content || ''),
-    }))),
+    ...((story.chapters || []).map((ch, idx) => {
+      const chMode = ch.mode || story.mode;
+      const body = chMode === 'html' ? stripHtmlForSearch(ch.content) : String(ch.content || '');
+      return {
+        label: `第${idx + 1}节`,
+        text: String(ch.subtitle || '') + ' ' + String(ch.instruction || '') + ' ' + body,
+      };
+    })),
     { label: '设定', text: String(story.prompt || '') },
   ];
   for (const field of fields) {
@@ -73,6 +77,11 @@ export function buildLibraryPage({
   const list = el('div', { class: 'story-list' });
   const summaryBar = el('div', { class: 'library-summary' });
   const pager = el('div', { class: 'library-pager' });
+  let searchTimer = null;
+  const cancelPendingSearch = () => {
+    clearTimeout(searchTimer);
+    searchTimer = null;
+  };
 
   const hasActiveFilters = () =>
     Boolean(
@@ -104,6 +113,7 @@ export function buildLibraryPage({
       ),
       hasActiveFilters()
         ? button('清空筛选', () => {
+            cancelPendingSearch();
             setFilters({
               category: state.categories.length ? 'all' : 'uncategorized',
               tag: '',
@@ -164,7 +174,6 @@ export function buildLibraryPage({
     }
   };
 
-  let searchTimer = null;
   const search = el('input', {
     type: 'search',
     placeholder: '搜索标题、角色、标签、设定或正文片段（空格分隔多词）',
@@ -172,8 +181,10 @@ export function buildLibraryPage({
     'aria-label': '搜索番外',
     onInput: e => {
       const value = e.target.value;
-      clearTimeout(searchTimer);
+      cancelPendingSearch();
       searchTimer = setTimeout(() => {
+        searchTimer = null;
+        if (!list.isConnected && typeof globalThis.document !== 'undefined' && typeof list.isConnected === 'boolean') return;
         setFilters({ query: value, visibleLimit: PAGE_SIZE });
         renderList();
       }, 120);
@@ -224,9 +235,10 @@ export function buildLibraryPage({
       el('div', { class: 'library-tools' }, button('＋ 新建分类', onAddCategory), button('管理分类', onManageCategories))
     ),
     controlsBar,
-    libraryFilterRow('分类', categories.map(c => button(c.name, () => onChooseCategory(c.id), { 'aria-pressed': filters.category === c.id, class: filters.category === c.id ? 'active' : '' })), 'category-filter'),
+    libraryFilterRow('分类', categories.map(c => button(c.name, () => { cancelPendingSearch(); onChooseCategory(c.id); }, { 'aria-pressed': filters.category === c.id, class: filters.category === c.id ? 'active' : '' })), 'category-filter'),
     tags.length
       ? libraryFilterRow('标签', [{ value: '', name: '全部' }, ...tags.map(t => ({ value: t, name: t }))].map(t => button(t.name, () => {
+          cancelPendingSearch();
           setFilters({ tag: t.value, visibleLimit: PAGE_SIZE }, { rerender: true });
         }, { 'aria-pressed': filters.tag === t.value, class: filters.tag === t.value ? 'active' : '' })), 'tag-filter')
       : null,
