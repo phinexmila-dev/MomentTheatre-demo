@@ -1,13 +1,13 @@
-import { recoverStoryTitle } from './story-title.js?v=1.4.20';
-import { phoneAppearance as normalizePhoneAppearance } from './phone-appearance.js?v=1.4.20';
-import { normalizeStickers } from './phone-format.js?v=1.4.20';
-import { DEFAULT_STICKERS } from './default-stickers.js?v=1.4.20';
-import { normalizeRegexRules } from './preset-regex.js?v=1.4.20';
-import { captureReadingTheme, resolveTheme, resolveLegacyTheme, validateTheme, BUILTIN_THEMES, THEME_ALIASES, RETIRED_THEME_IDS } from './themes.js?v=1.4.20';
+import { recoverStoryTitle } from './story-title.js?v=1.4.21';
+import { phoneAppearance as normalizePhoneAppearance } from './phone-appearance.js?v=1.4.21';
+import { normalizeStickers } from './phone-format.js?v=1.4.21';
+import { DEFAULT_STICKERS } from './default-stickers.js?v=1.4.21';
+import { normalizeRegexRules } from './preset-regex.js?v=1.4.21';
+import { captureReadingTheme, resolveTheme, resolveLegacyTheme, validateTheme, BUILTIN_THEMES, THEME_ALIASES, RETIRED_THEME_IDS } from './themes.js?v=1.4.21';
 
-import { createId } from './id.js?v=1.4.20';
+import { createId } from './id.js?v=1.4.21';
 
-export const VERSION = '1.4.20';
+export const VERSION = '1.4.21';
 export const DEFAULT_THINK_TAGS = 'think, thinking, cot, chain_of_thought, thought, antthinking';
 export const normalizeMode = mode => ['prose', 'phone', 'html'].includes(mode) ? mode : 'prose';
 export const modeLabel = mode => ({ prose: '正文', phone: '小手机', html: 'HTML' }[mode] || '正文');

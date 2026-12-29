@@ -1,9 +1,9 @@
-import { phonePrompt, parsePhoneReport, serializePhone } from './phone-format.js?v=1.4.20';
-import { HTML_PROMPT, HTML_CONTINUE_PROMPT, summarizeHtmlForContext } from './html-work.js?v=1.4.20';
-import { expandPrompt, macroContext } from './prompt-macros.js?v=1.4.20';
-import { shouldTrigger, promptRole, injectHistory } from './prompt-injection.js?v=1.4.20';
-import { stripDefaultFilters, applyPromptRegex } from './preset-regex.js?v=1.4.20';
-import { hasInjectedPluginMemory } from './baibai-memory.js?v=1.4.20';
+import { phonePrompt, parsePhoneReport, serializePhone } from './phone-format.js?v=1.4.21';
+import { HTML_PROMPT, HTML_CONTINUE_PROMPT, summarizeHtmlForContext } from './html-work.js?v=1.4.21';
+import { expandPrompt, macroContext } from './prompt-macros.js?v=1.4.21';
+import { shouldTrigger, promptRole, injectHistory } from './prompt-injection.js?v=1.4.21';
+import { stripDefaultFilters, applyPromptRegex } from './preset-regex.js?v=1.4.21';
+import { hasInjectedPluginMemory } from './baibai-memory.js?v=1.4.21';
 
 const string = value => typeof value === 'string' ? value : '';
 
@@ -144,7 +144,9 @@ export function buildMessages({ snapshot, prompt, mode, chapters = [], instructi
     });
     history.push({
       role: 'user',
-      content: `根据以上番外续写第 ${chapters.length + 1} 节，不重复上文。本节${target}。${continuation ? `本次要求：${continuation}` : '请自然接续。'}\n${format}`,
+      content: mode === 'html'
+        ? `根据以上番外续写第 ${chapters.length + 1} 节，请直接从第 ${chapters.length} 节结束之后开始创作全新内容，严禁复述或重写上一节。本节${target}。${continuation ? `本次要求：${continuation}` : '请自然接续。'}\n${format}`
+        : `【新章节 · 第 ${chapters.length + 1} 节】请直接从上一节结束之后的时间/场景开始写全新剧情，严禁重写、复述或复制上一节已出现的正文。本节${target}。${continuation ? `本次要求：${continuation}` : '请自然接续。'}\n${format}`,
     });
   }
   if (priorContent && continuePrompt) {

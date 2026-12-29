@@ -1,15 +1,15 @@
-import { cardToken, readerBridge } from './regex-card.js?v=1.4.20';
-import { phoneAppearance } from './phone-appearance.js?v=1.4.20';
-import { builtInSticker, STICKER_URLS, phoneIcon, virtualMap } from './phone-assets.js?v=1.4.20';
-import { PHONE_CSS_BASE, buildPhoneCss, loadPhoneCss } from './phone-style.js?v=1.4.20';
-import { getCachedDefaultAvatars } from './avatar-loader.js?v=1.4.20';
-import { PROSE_CSS } from './prose.js?v=1.4.20';
-import { compileThemeCss } from './theme-css.js?v=1.4.20';
-import { renderRegexProse } from './preset-regex.js?v=1.4.20';
-import { emptyProseIssue, originalProse } from './prose-diagnostics.js?v=1.4.20';
+import { cardToken, readerBridge } from './regex-card.js?v=1.4.21';
+import { phoneAppearance } from './phone-appearance.js?v=1.4.21';
+import { builtInSticker, STICKER_URLS, phoneIcon, virtualMap } from './phone-assets.js?v=1.4.21';
+import { PHONE_CSS_BASE, buildPhoneCss, loadPhoneCss } from './phone-style.js?v=1.4.21';
+import { getCachedDefaultAvatars } from './avatar-loader.js?v=1.4.21';
+import { PROSE_CSS } from './prose.js?v=1.4.21';
+import { compileThemeCss } from './theme-css.js?v=1.4.21';
+import { renderRegexProse } from './preset-regex.js?v=1.4.21';
+import { emptyProseIssue, originalProse } from './prose-diagnostics.js?v=1.4.21';
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export { PHONE_TYPES, parsePhone } from './phone-format.js?v=1.4.20';
-import { parsePhone, resolveMessageStickers } from './phone-format.js?v=1.4.20';
+export { PHONE_TYPES, parsePhone } from './phone-format.js?v=1.4.21';
+import { parsePhone, resolveMessageStickers } from './phone-format.js?v=1.4.21';
 export function safeImage(value) {
   try { const u = new URL(value); return ['http:', 'https:'].includes(u.protocol) && !u.username && !u.password || /^data:image\/(png|jpeg|gif|webp);base64,/i.test(value) ? value : ''; } catch { return ''; }
 }

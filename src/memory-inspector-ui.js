@@ -1,5 +1,5 @@
-import { el, button } from './ui-dom.js?v=1.4.20';
-import { normalizeMemorySource } from './baibai-memory.js?v=1.4.20';
+import { el, button } from './ui-dom.js?v=1.4.21';
+import { normalizeMemorySource } from './baibai-memory.js?v=1.4.21';
 
 export function openMemoryInspectorModal({
   getState,

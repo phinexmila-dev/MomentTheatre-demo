@@ -1,10 +1,54 @@
-import { parsePhoneReport, serializePhone, resolveMessageStickers, phoneSourceBlock, captureStickerSnapshot } from './phone-format.js?v=1.4.20';
-import { extractTitle } from './story-title.js?v=1.4.20';
-import { cleanHtml, htmlIssue } from './html-work.js?v=1.4.20';
-import { parsePhone } from './reader.js?v=1.4.20';
-import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.20';
-import { normalizeMemorySource } from './baibai-memory.js?v=1.4.20';
-import { stripDefaultFilters } from './preset-regex.js?v=1.4.20';
+import { parsePhoneReport, serializePhone, resolveMessageStickers, phoneSourceBlock, captureStickerSnapshot } from './phone-format.js?v=1.4.21';
+import { extractTitle } from './story-title.js?v=1.4.21';
+import { cleanHtml, htmlIssue } from './html-work.js?v=1.4.21';
+import { parsePhone } from './reader.js?v=1.4.21';
+import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.21';
+import { normalizeMemorySource } from './baibai-memory.js?v=1.4.21';
+import { stripDefaultFilters } from './preset-regex.js?v=1.4.21';
+
+function stripLeadingOverlap(body, reference, thinkTags = '') {
+  const raw = String(body || '');
+  const ref = String(reference || '').trim();
+  if (!raw || !ref) return raw;
+  const cleanRef = stripNonStoryBlocks(ref, thinkTags).trim() || ref;
+  for (const candidate of [ref, cleanRef]) {
+    if (!candidate) continue;
+    if (raw.startsWith(candidate)) return raw.slice(candidate.length).trim();
+    // Fuzzy prefix check: handle minor punctuation/whitespace/tag drift
+    // when a model echoes the entire previous chapter before writing the next one.
+    const probeLen = Math.min(candidate.length, 60);
+    if (probeLen >= 16) {
+      const stripNoise = s => s.replace(/[\s\p{P}\p{S}]/gu, '');
+      const candNorm = stripNoise(candidate);
+      const headNorm = stripNoise(candidate.slice(0, probeLen));
+      const rawHeadNorm = stripNoise(raw.slice(0, Math.min(raw.length, probeLen + 20)));
+      if (headNorm.length >= 12 && rawHeadNorm.startsWith(headNorm)) {
+        const tailAnchor = candNorm.slice(-Math.min(candNorm.length, 32));
+        if (tailAnchor.length >= 8) {
+          let norm = '';
+          const origEnd = [];
+          const scanLimit = Math.min(raw.length, Math.ceil(candidate.length * 1.25) + 120);
+          for (let i = 0; i < scanLimit; i++) {
+            const ch = raw[i];
+            if (!/[\s\p{P}\p{S}]/u.test(ch)) {
+              norm += ch;
+              origEnd.push(i + 1);
+            }
+          }
+          const searchStart = Math.max(0, candNorm.length - tailAnchor.length - Math.max(8, Math.floor(candNorm.length * 0.15)));
+          const searchEnd = Math.min(norm.length, candNorm.length + Math.max(8, Math.floor(candNorm.length * 0.15)));
+          const idx = norm.lastIndexOf(tailAnchor, searchEnd);
+          if (idx >= searchStart) {
+            const cutEnd = origEnd[idx + tailAnchor.length - 1];
+            const rest = raw.slice(cutEnd).replace(/^[\s\p{P}]+/u, '').trim();
+            return rest;
+          }
+        }
+      }
+    }
+  }
+  return raw;
+}
 
 export function stripNonStoryBlocks(text, customThinkTags = '') {
   return stripDefaultFilters(text, customThinkTags)
@@ -140,8 +184,15 @@ export async function generateChapter({ host, settings, snapshot, story, prompt,
         streamed = part;
         const body = acceptTitle(extractTitle(part, mode));
         if (mode === 'prose') {
-          const cleanTail = prior ? stripNonStoryBlocks(body, thinkTags).trim() : body;
-          onChunk?.(prior ? (cleanTail ? prior + '\n\n' + cleanTail : prior) : body);
+      const cleanTail = prior ? stripLeadingOverlap(stripNonStoryBlocks(body, thinkTags).trim(), prior, thinkTags) : (() => {
+        const prevCh = story?.chapters?.length ? story.chapters.at(-1) : null;
+        if (prevCh && (prevCh.mode || story.mode) === 'prose' && prevCh.content) {
+          const stripped = stripLeadingOverlap(body, prevCh.content, thinkTags);
+          if (stripped && stripped !== body) return stripped;
+        }
+        return body;
+      })();
+      onChunk?.(prior ? (cleanTail ? prior + '\n\n' + cleanTail : prior) : cleanTail);
         } else if (!prior) {
           onChunk?.(part);
         } else {
@@ -170,16 +221,26 @@ export async function generateChapter({ host, settings, snapshot, story, prompt,
       const alreadyExhausted = error?.code === 'RETRY_EXHAUSTED';
       const retryable = !alreadyExhausted && (error?.code === 'EMPTY_RESPONSE' || error?.code === 'SHORT_RESPONSE' || error?.code === 'REQUEST_TIMEOUT' || /<none>|fetch|network|timeout|超时|502|503|504|429|stream|terminated/i.test(String(error?.message || error)));
       if (!retryable || ++failures > maxFallbackRetries) throw error;
-      // Keep a partial streamed prose response before asking for the missing tail.
+      // Keep a partial streamed prose response ONLY during top-up/extend rounds or when the stream
+      // already produced meaningful text; otherwise let a fresh retry regenerate cleanly under chapterGenType.
+      const prevChapterForRetry = !prior && story?.chapters?.length ? story.chapters.at(-1) : null;
       if (mode === 'prose' && streamed.trim() && !/^\s*<none>\s*$/i.test(streamed)) {
         const rawExtracted = acceptTitle(extractTitle(streamed, mode)).trim();
-        const part = prior ? stripNonStoryBlocks(rawExtracted, thinkTags).trim() : rawExtracted;
-        if (part) { content = prior ? prior + '\n\n' + part : part; onChunk?.(content); }
+        let part = prior ? stripLeadingOverlap(stripNonStoryBlocks(rawExtracted, thinkTags).trim(), prior, thinkTags) : rawExtracted;
+        if (!prior && prevChapterForRetry?.content) {
+          const strippedPrev = stripLeadingOverlap(part, prevChapterForRetry.content, thinkTags);
+          if (strippedPrev && strippedPrev !== part) part = strippedPrev;
+        }
+        const canAppendPartial = Boolean(prior) || part.length >= 200;
+        if (part && canAppendPartial) {
+          content = prior ? prior + '\n\n' + part : part;
+          onChunk?.(content);
+        }
       }
       onPhase?.('回复中断或为空，已保留内容，正在重新请求…');
       continue;
     }
-    const rawBody = acceptTitle(extractTitle(rawPart, mode), true).trim();
+      const rawBody = acceptTitle(extractTitle(rawPart, mode), true).trim();
     const body = (mode === 'prose' && prior) ? stripNonStoryBlocks(rawBody, thinkTags).trim() : rawBody;
     if (mode === 'phone') {
       sourceContent += (sourceContent ? '\n\n' : '') + phoneSourceBlock(rawPart); onSource?.(sourceContent);
@@ -195,9 +256,19 @@ export async function generateChapter({ host, settings, snapshot, story, prompt,
       content = serializePhone([...old, ...next.slice(overlap)]);
     } else {
       sourceContent += (sourceContent ? '\n\n' : '') + rawPart; onSource?.(sourceContent);
-      // A model repeating its last whole answer does not satisfy the missing word count.
-      const cleanPrior = prior ? (stripNonStoryBlocks(prior, thinkTags).trim() || prior) : '';
-      const part = prior && body === lastPart ? '' : prior && body.startsWith(prior) ? body.slice(prior.length).trim() : cleanPrior && body.startsWith(cleanPrior) ? body.slice(cleanPrior.length).trim() : body;
+      // Guard against models echoing either the previous chapter (when starting a new chapter)
+      // or the current `prior` draft (during top-up/extend), even with minor punctuation drift.
+      let deduped = body;
+      const prevChapter = !prior && story?.chapters?.length ? story.chapters.at(-1) : null;
+      if (prevChapter?.mode !== 'phone' && prevChapter?.mode !== 'html' && prevChapter?.content) {
+        const strippedPrev = stripLeadingOverlap(deduped, prevChapter.content, thinkTags);
+        if (strippedPrev && strippedPrev !== deduped) deduped = strippedPrev;
+      }
+      const part = prior && deduped === lastPart
+        ? ''
+        : prior
+          ? stripLeadingOverlap(deduped, prior, thinkTags)
+          : deduped;
       content = part ? (prior ? prior + '\n\n' + part : part) : prior;
     }
     lastPart = body;

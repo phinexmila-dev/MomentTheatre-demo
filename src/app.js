@@ -1,44 +1,44 @@
-import { readStickerFiles, localStickerUrl } from './sticker-files.js?v=1.4.20';
-import { phoneAppearance, avatarUrl, avatarFile, checkAvatarImage } from './phone-appearance.js?v=1.4.20';
-import { libraryBackup, restoreLibraryBackup } from './library-backup.js?v=1.4.20';
-import { limitDraftStories } from './draft-retention.js?v=1.4.20';
-import { readerFullscreen, readingIcon } from './reader-fullscreen.js?v=1.4.20';
-import { loadDefaultAvatars, getCachedDefaultAvatars } from './avatar-loader.js?v=1.4.20';
-import { installLauncherStyle } from './launcher.js?v=1.4.20';
-import { completionSound } from './completion-sound.js?v=1.4.20';
-import { filterScripts, newScriptDraft, saveScriptDraft, scriptModeLabel, scriptToPrompt, parseTags, parseScriptImport, prepareScriptImport, formatScriptExport } from './scripts.js?v=1.4.20';
-import { migrateStickerCatalogue } from './default-stickers.js?v=1.4.20';
-import { htmlFilterRules } from './html-filters.js?v=1.4.20';
-import { probeConnection } from './connection-test.js?v=1.4.20';
-import { LibrarySync, sharedState, applyShared, equalSync } from './library-sync.js?v=1.4.20';
-import { AutoSync } from './auto-sync.js?v=1.4.20';
-import { readerToken } from './regex-card.js?v=1.4.20';
-import { syncCharacterBooks } from './character-sources.js?v=1.4.20';
-import { ReaderAssets } from './reader-assets.js?v=1.4.20';
-import { defaultRegexSelection, selectedRegexRules, extractThinkingBlocks, parseThinkTagList } from './preset-regex.js?v=1.4.20';
-import { generateTitle } from './story-title.js?v=1.4.20';
-import { parsePhoneReport, serializePhone, safeStickerUrl, editablePhoneText, savePhoneEdit, phoneSourceBlock, captureStickerSnapshot } from './phone-format.js?v=1.4.20';
-import { PROSE_PREVIEW_TITLE, PROSE_PREVIEW_CONTENT } from './theme-preview.js?v=1.4.20';
-import { VERSION, modeLabel, clone, id, newStory, appendChapter, snapshotChapterSwipe, invalidateSummaries, removeCategory } from './model.js?v=1.4.20';
-import { LibraryStore } from './storage.js?v=1.4.20';
-import { BUILTIN_THEMES, validateTheme, resolveTheme, captureReadingTheme, resolveChapterTheme, removeImportedTheme } from './themes.js?v=1.4.20';
-import { renderReader, buildTypographyCss, loadPhoneCss } from './reader.js?v=1.4.20';
-import { proseDiagnosticText, originalProse } from './prose-diagnostics.js?v=1.4.20';
-import { cleanHtml, htmlIssue, htmlDocument, HTML_SANDBOX } from './html-work.js?v=1.4.20';
-import { PHONE_EXAMPLES } from './phone-examples.js?v=1.4.20';
-import { phoneIcon } from './phone-assets.js?v=1.4.20';
-import { generateChapter, ensureSummaries, contentLength } from './generation.js?v=1.4.20';
-import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.20';
-import { forceStopAutoRetry, getAutoRetryRuntimeState } from './auto-retry.js?v=1.4.20';
-import { errorRecord } from './errors.js?v=1.4.20';
-import { categoryFiles, makeZip, download } from './archive.js?v=1.4.20';
-import { canExportText, storyHtmlFile, storyTextFile } from './story-export.js?v=1.4.20';
-import { normalizeMemorySource } from './baibai-memory.js?v=1.4.20';
-import { el, button, label, sourceRow } from './ui-dom.js?v=1.4.20';
-import { openPromptViewerModal } from './prompt-viewer-ui.js?v=1.4.20';
-import { openMemoryInspectorModal } from './memory-inspector-ui.js?v=1.4.20';
-import { openAutoRetryConsoleModal, openAutoRetrySettingsUiModal } from './auto-retry-ui.js?v=1.4.20';
-import { buildLibraryPage } from './library-page.js?v=1.4.20';
+import { readStickerFiles, localStickerUrl } from './sticker-files.js?v=1.4.21';
+import { phoneAppearance, avatarUrl, avatarFile, checkAvatarImage } from './phone-appearance.js?v=1.4.21';
+import { libraryBackup, restoreLibraryBackup } from './library-backup.js?v=1.4.21';
+import { limitDraftStories } from './draft-retention.js?v=1.4.21';
+import { readerFullscreen, readingIcon } from './reader-fullscreen.js?v=1.4.21';
+import { loadDefaultAvatars, getCachedDefaultAvatars } from './avatar-loader.js?v=1.4.21';
+import { installLauncherStyle } from './launcher.js?v=1.4.21';
+import { completionSound } from './completion-sound.js?v=1.4.21';
+import { filterScripts, newScriptDraft, saveScriptDraft, scriptModeLabel, scriptToPrompt, parseTags, parseScriptImport, prepareScriptImport, formatScriptExport } from './scripts.js?v=1.4.21';
+import { migrateStickerCatalogue } from './default-stickers.js?v=1.4.21';
+import { htmlFilterRules } from './html-filters.js?v=1.4.21';
+import { probeConnection } from './connection-test.js?v=1.4.21';
+import { LibrarySync, sharedState, applyShared, equalSync } from './library-sync.js?v=1.4.21';
+import { AutoSync } from './auto-sync.js?v=1.4.21';
+import { readerToken } from './regex-card.js?v=1.4.21';
+import { syncCharacterBooks } from './character-sources.js?v=1.4.21';
+import { ReaderAssets } from './reader-assets.js?v=1.4.21';
+import { defaultRegexSelection, selectedRegexRules, extractThinkingBlocks, parseThinkTagList } from './preset-regex.js?v=1.4.21';
+import { generateTitle } from './story-title.js?v=1.4.21';
+import { parsePhoneReport, serializePhone, safeStickerUrl, editablePhoneText, savePhoneEdit, phoneSourceBlock, captureStickerSnapshot } from './phone-format.js?v=1.4.21';
+import { PROSE_PREVIEW_TITLE, PROSE_PREVIEW_CONTENT } from './theme-preview.js?v=1.4.21';
+import { VERSION, modeLabel, clone, id, newStory, appendChapter, snapshotChapterSwipe, invalidateSummaries, removeCategory } from './model.js?v=1.4.21';
+import { LibraryStore } from './storage.js?v=1.4.21';
+import { BUILTIN_THEMES, validateTheme, resolveTheme, captureReadingTheme, resolveChapterTheme, removeImportedTheme } from './themes.js?v=1.4.21';
+import { renderReader, buildTypographyCss, loadPhoneCss } from './reader.js?v=1.4.21';
+import { proseDiagnosticText, originalProse } from './prose-diagnostics.js?v=1.4.21';
+import { cleanHtml, htmlIssue, htmlDocument, HTML_SANDBOX } from './html-work.js?v=1.4.21';
+import { PHONE_EXAMPLES } from './phone-examples.js?v=1.4.21';
+import { phoneIcon } from './phone-assets.js?v=1.4.21';
+import { generateChapter, ensureSummaries, contentLength } from './generation.js?v=1.4.21';
+import { buildMessages, normalizeMemoryInjectConfig } from './prompt.js?v=1.4.21';
+import { forceStopAutoRetry, getAutoRetryRuntimeState } from './auto-retry.js?v=1.4.21';
+import { errorRecord } from './errors.js?v=1.4.21';
+import { categoryFiles, makeZip, download } from './archive.js?v=1.4.21';
+import { canExportText, storyHtmlFile, storyTextFile } from './story-export.js?v=1.4.21';
+import { normalizeMemorySource } from './baibai-memory.js?v=1.4.21';
+import { el, button, label, sourceRow } from './ui-dom.js?v=1.4.21';
+import { openPromptViewerModal } from './prompt-viewer-ui.js?v=1.4.21';
+import { openMemoryInspectorModal } from './memory-inspector-ui.js?v=1.4.21';
+import { openAutoRetryConsoleModal, openAutoRetrySettingsUiModal } from './auto-retry-ui.js?v=1.4.21';
+import { buildLibraryPage } from './library-page.js?v=1.4.21';
 
 function chevron(kind = 'down') {
   const node = el('span', { class: 'chevron', 'aria-hidden': true });
@@ -789,7 +789,7 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
         const canTopUpCurrent = story.mode !== 'html' && chapterIndex === story.chapters.length - 1 && Boolean(activeCh) && (activeCh.mode || story.mode) !== 'html';
         page.append(readingSurface, el('div', { class: 'actions reader-actions' },
           button('编辑', () => { editing = true; const chapter = story.chapters[chapterIndex]; editText = editablePhoneText(chapter); state.editorDraft = { storyId: story.id, chapterId: chapter.id, content: editText, title: story.title, ...(chapter.subtitle ? { subtitle: chapter.subtitle } : {}), complete: chapter.complete }; scheduleSave(); render(); }, { disabled: Boolean(task) }),
-          canTopUpCurrent ? button('续写本节', () => run(false, true), { disabled: Boolean(task), title: '在本节末尾继续顺延补写（无论字数是否已满，均可继续把未写完的剧情写完整）' }) : null,
+          canTopUpCurrent ? button('补写本节末尾', () => run(false, true), { disabled: Boolean(task), title: '不新建章节，直接在本节末尾继续顺延补写（固定使用 continue）' }) : null,
           chapterIndex === story.chapters.length - 1 ? button('重roll本节', () => rerollLastChapter(story), { disabled: Boolean(task), title: '重新生成本节并保留当前版本供左右切换对比' }) : null,
           button('分叉支线', () => forkStoryFromChapter(story, chapterIndex), { disabled: Boolean(task), title: `以第 1～${chapterIndex + 1} 节为起点另存为新支线番外` }),
           button('更新资料', () => refreshStorySnapshotModal(story), { disabled: Boolean(task), title: '从当前酒馆热更新角色卡、面具、预设、世界书或上下文' }),
@@ -869,7 +869,7 @@ export async function mount(host, { preview = false, stylesheet = null } = {}) {
           continuation = el('div', { class: 'continuation', hidden: !continuationOpen }, el('p', { class: 'muted' }, `接续第 ${story.chapters.length} 节，生成第 ${story.chapters.length + 1} 节`),
             incompleteBanner,
             label('续写要求（选填）', input, '留空则根据上文自然续写'),
-            el('div', { class: 'submit-row' }, el('fieldset', { class: 'mode-choice', disabled: Boolean(task) }, el('legend', {}, '续写模式'), ['prose','phone'].map(value => el('label', {}, el('input', { type: 'radio', name: 'continuation-mode', value, checked: (story.continuationMode || story.mode) === value, onChange: () => { story.continuationMode = value; scheduleSave(); } }), value === 'prose' ? '正文' : '小手机'))), contGenTypeSelect, contAutoTopUp, contAutoSummary, contAutoRetry, el('div', { class: 'actions', style: 'margin-top:0' }, button('预览提示词', () => openPromptViewer('continue'), { class: 'outline' }), button('续写本节（顺延尾节）', () => { chapterIndex = story.chapters.length - 1; if (story.continuationDraft?.trim() && story.chapters.at(-1)) story.chapters.at(-1).instruction = story.continuationDraft.trim(); void run(false, true); }, { class: 'outline', disabled: Boolean(task), title: '不新建章节，直接接着当前最后一节末尾把没写完的内容继续往下写' }), button(task ? '生成中…' : '开始续写（新章节）', () => run(true), { class: 'primary', disabled: Boolean(task) }))));
+            el('div', { class: 'submit-row' }, el('fieldset', { class: 'mode-choice', disabled: Boolean(task) }, el('legend', {}, '续写模式'), ['prose','phone'].map(value => el('label', {}, el('input', { type: 'radio', name: 'continuation-mode', value, checked: (story.continuationMode || story.mode) === value, onChange: () => { story.continuationMode = value; scheduleSave(); } }), value === 'prose' ? '正文' : '小手机'))), contGenTypeSelect, contAutoTopUp, contAutoSummary, contAutoRetry, el('div', { class: 'actions', style: 'margin-top:0' }, button('预览提示词', () => openPromptViewer('continue'), { class: 'outline' }), button('补写本节末尾（不建新节）', () => { chapterIndex = story.chapters.length - 1; if (story.continuationDraft?.trim() && story.chapters.at(-1)) story.chapters.at(-1).instruction = story.continuationDraft.trim(); void run(false, true); }, { class: 'outline', disabled: Boolean(task), title: '不新建章节，直接接着当前最后一节末尾往下补写（固定 continue）' }), button(task ? '生成中…' : '开始续写（新章节）', () => run(true), { class: 'primary', disabled: Boolean(task) }))));
           page.append(continuation);
         }
       }

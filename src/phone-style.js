@@ -1,4 +1,4 @@
-import { loadDefaultAvatars } from './avatar-loader.js?v=1.4.20';
+import { loadDefaultAvatars } from './avatar-loader.js?v=1.4.21';
 // Shared by the sandboxed reader, theme preview, and exported reading files.
 // Default avatars are lazy-loaded (163 KB saved on startup) and injected when needed.
 export const PHONE_CSS_BASE = `

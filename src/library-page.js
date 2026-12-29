@@ -1,5 +1,5 @@
-import { el, button } from './ui-dom.js?v=1.4.20';
-import { filterStories, modeLabel, stripHtmlForSearch } from './model.js?v=1.4.20';
+import { el, button } from './ui-dom.js?v=1.4.21';
+import { filterStories, modeLabel, stripHtmlForSearch } from './model.js?v=1.4.21';
 
 const PAGE_SIZE = 30;
 

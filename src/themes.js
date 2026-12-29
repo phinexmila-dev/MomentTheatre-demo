@@ -1,8 +1,8 @@
-import { compileThemeCss, parseThemeCss } from './theme-css.js?v=1.4.20';
-import { createId } from './id.js?v=1.4.20';
+import { compileThemeCss, parseThemeCss } from './theme-css.js?v=1.4.21';
+import { createId } from './id.js?v=1.4.21';
 
-import { BUILTIN_THEMES, THEME_ALIASES, RETIRED_THEME_IDS } from './builtin-themes.js?v=1.4.20';
-import { LEGACY_THEMES } from './legacy-themes.js?v=1.4.20';
+import { BUILTIN_THEMES, THEME_ALIASES, RETIRED_THEME_IDS } from './builtin-themes.js?v=1.4.21';
+import { LEGACY_THEMES } from './legacy-themes.js?v=1.4.21';
 export { BUILTIN_THEMES, THEME_ALIASES, RETIRED_THEME_IDS };
 export function resolveLegacyTheme(state, mode, themeId) {
   return state.themes.find(t => t.id === themeId && t.mode === mode) || LEGACY_THEMES.find(t => t.id === themeId && t.mode === mode) || resolveTheme(state, mode, themeId);
